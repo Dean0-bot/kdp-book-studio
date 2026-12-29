@@ -727,6 +727,15 @@ function syncToServer(projects){
     try{fetch('/api/state',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({projects})}).catch(()=>{});}catch(e){}
   },600);
 }
+function pickSnapshotProjects(data){
+  if(!data||!Array.isArray(data.projects))return [];
+  return data.projects.filter(p=>p&&typeof p.id==='string'&&typeof p.title==='string'&&Array.isArray(p.chapters));
+}
+async function loadSnapshot(fetchImpl){
+  if(typeof fetchImpl!=='function'&&typeof fetch==='undefined')return [];
+  const f=fetchImpl||fetch;
+  try{const res=await f('book-snapshot.json');if(!res.ok)return [];const data=await res.json();return pickSnapshotProjects(data);}catch(e){return [];}
+}
 async function loadFromServer(fetchImpl){
   if(typeof location!=='undefined'&&!/^https?:$/.test(location.protocol))return null;
   if(typeof fetchImpl!=='function'&&typeof fetch==='undefined')return null;
@@ -862,7 +871,7 @@ function validateImport(data,currentSettings){
 }
 function projectCard(p){const k=kdpCheck(p);return '<article class="card"><h3>'+esc(p.title||'Untitled')+'</h3><p class="small">'+esc(p.niche||'no niche set')+' · '+((p.chapters||[]).length)+' chapters · '+k.stats.words+' words · readiness '+k.readiness+'/100</p><p class="hint">'+esc(k.verdict)+'</p><div class="btns"><button class="btn small" data-action="open" data-id="'+p.id+'">Open in Studio</button><button class="btn small ghost" data-action="del-project" data-id="'+p.id+'">Delete</button></div></article>';}
 function issueCard(i){return '<div class="issue '+i.level+'">'+(i.level==='pass'?'✅':i.level==='blocker'?'⛔':'⚠')+' '+esc(i.msg)+'</div>';}
-const FPS={version:'1.0.0',esc,wordsOf,wordCount,sentencesOf,syllables,analyzeText,scoreNiche,scoreHook,kdpCheck,generateHooks,generateOutline,PROVIDERS,ROLE_PRESETS,DEFAULT_SETTINGS,resolveModel,callAI,parseLooseJson,chapterPrompt,researchPrompt,manuscriptMarkdown,metadataPack,storage,newProject,validateImport,projectCard,issueCard,HEALTH_WORDS,FINANCE_WORDS,TRIM_SIZES,trimById,gutterForPages,spineWidthInches,coverDimensions,interiorSpec,checkInterior,WORKFLOW_STEPS,workflowProgress,buildDescription,buildBenefitBullets,buildSubtitleVariants,buildAdHeadlines,launchEmailTemplate,compliantReviewRequest,HELP_TIPS,AFFILIATE,NICHE_PROFILES,nicheProfileFor,lengthAdvice,analyzeEnjoyment,COVER_GENRES,coverLayout,hexLuminance,contrastRatio,coverCheck,coverImagePrompt,MODEL_GUIDE,recommendModel,KEYWORD_SEEDS,KEYWORD_MODIFIERS,KEYWORD_BANNED,cleanPhrase,coreTerms,scoreKeywordPhrase,expandKeywords,selectWinningKeywords,keywordBlock,SLOP_TELLS,analyzeHuman,antiSlopBlock,humanizePrompt,mergeProjects,syncToServer,loadFromServer,reflowText,CHAPTER_ILLUSTRATIONS,insertIllustration,paginateProject,bookPages,ILLUSTRATION_STYLE,illustrationPrompt};
+const FPS={version:'1.0.0',esc,wordsOf,wordCount,sentencesOf,syllables,analyzeText,scoreNiche,scoreHook,kdpCheck,generateHooks,generateOutline,PROVIDERS,ROLE_PRESETS,DEFAULT_SETTINGS,resolveModel,callAI,parseLooseJson,chapterPrompt,researchPrompt,manuscriptMarkdown,metadataPack,storage,newProject,validateImport,projectCard,issueCard,HEALTH_WORDS,FINANCE_WORDS,TRIM_SIZES,trimById,gutterForPages,spineWidthInches,coverDimensions,interiorSpec,checkInterior,WORKFLOW_STEPS,workflowProgress,buildDescription,buildBenefitBullets,buildSubtitleVariants,buildAdHeadlines,launchEmailTemplate,compliantReviewRequest,HELP_TIPS,AFFILIATE,NICHE_PROFILES,nicheProfileFor,lengthAdvice,analyzeEnjoyment,COVER_GENRES,coverLayout,hexLuminance,contrastRatio,coverCheck,coverImagePrompt,MODEL_GUIDE,recommendModel,KEYWORD_SEEDS,KEYWORD_MODIFIERS,KEYWORD_BANNED,cleanPhrase,coreTerms,scoreKeywordPhrase,expandKeywords,selectWinningKeywords,keywordBlock,SLOP_TELLS,analyzeHuman,antiSlopBlock,humanizePrompt,mergeProjects,syncToServer,loadFromServer,pickSnapshotProjects,loadSnapshot,reflowText,CHAPTER_ILLUSTRATIONS,insertIllustration,paginateProject,bookPages,ILLUSTRATION_STYLE,illustrationPrompt};
 if(typeof window!=='undefined')window.FPS=FPS;
 /* ================= UI ================= */
 const TABS=[['concept','🎯 Concept & Hook'],['write','✍️ Outline & Write'],['preview','📖 Book Preview'],['cover','🎨 Cover Studio'],['keywords','🔑 Winning Keywords'],['copy','✒️ Copy Lab'],['quality','🔎 Quality & Specs'],['publish','🚀 Publish Pack'],['models','🤖 Models & Lessons'],['help','💡 Help & Tips'],['legal','⚖️ Legal'],['library','📚 Library']];
@@ -1242,7 +1251,8 @@ function init(){
   const root=document.getElementById('app-root');if(!root)return;
   ensureProject();
   if(typeof location!=='undefined'&&/^https?:$/.test(location.protocol)){
-    loadFromServer().then(remote=>{
+    loadFromServer().then(async remote=>{
+      if(!remote||!remote.length){const snap=await loadSnapshot();if(snap.length)remote=snap;}
       if(remote&&remote.length){
         const merged=mergeProjects(storage.projects(),remote);
         storage._write(storage.KEY.projects,merged);

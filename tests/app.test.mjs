@@ -432,3 +432,12 @@ test('illustrationPrompt carries consistent style and no-text rule', () => {
   assert.ok(pr.includes('Chapter 7'));
   assert.ok(pr.includes('breakfast') || pr.includes('plate'));
 });
+
+test('pickSnapshotProjects only accepts well-shaped project snapshots', () => {
+  const { FPS } = loadApp();
+  assert.deepEqual(FPS.pickSnapshotProjects(null), []);
+  assert.deepEqual(FPS.pickSnapshotProjects({ projects: 'nope' }), []);
+  const ok = FPS.pickSnapshotProjects({ projects: [{ id: 'x', title: 'T', chapters: [] }, { bad: true }, { id: 'y', title: 'No chapters' }] });
+  assert.equal(ok.length, 1);
+  assert.equal(ok[0].id, 'x');
+});
