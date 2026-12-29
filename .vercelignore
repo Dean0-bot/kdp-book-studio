@@ -1,0 +1,7 @@
+# Vercel serves ONLY the static app. server.cjs is the local Tailscale sync server (Mac only) --
+# if uploaded, Vercel mistakes it for a serverless function and every request 500s.
+server.cjs
+tests
+data
+ACCESS.md
+.git
