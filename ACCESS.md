@@ -18,3 +18,6 @@
 3. Share → Add to Home Screen for an app icon.
 
 Note: opening the tailnet IP from the Mac mini itself returns 000 because your tailscaled runs in userspace-networking mode; other devices connect through the daemon normally (same as App Hub on 8080).
+
+## Vercel (public, static)
+- https://kdp-book-studio-app.vercel.app — GitHub: Dean0-bot/kdp-book-studio. Note: the Vercel copy has no sync server; projects saved there stay in that browser. Use the Tailscale URL above for cross-device sync.
