@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KDP Book Studio — Write Books That Sell (and Pass Review)</title>
+<style>
+:root{--bg:#f6f3ec;--card:#fff;--ink:#22201b;--muted:#6f6a5e;--accent:#b4610f;--accent2:#1f5c4d;--border:#e3dccb;--radius:14px;--bad:#b3261e;--good:#1f7a3d;--warn:#9a6a00}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(--ink);line-height:1.55;padding:22px 14px 90px}
+.wrap{max-width:1020px;margin:0 auto}
+header{text-align:center;margin-bottom:18px}
+header h1{font-size:2.15rem;background:linear-gradient(135deg,#b4610f,#1f5c4d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);font-size:.95rem;max-width:760px;margin:6px auto 0}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:18px;box-shadow:0 2px 10px rgba(60,45,10,.05)}
+.card h2{font-size:1.25rem;margin-bottom:6px}.card h3{font-size:1.05rem;margin:14px 0 6px}
+.hint{color:var(--muted);font-size:.86rem}.small{font-size:.82rem;color:var(--muted)}
+label{display:block;font-size:.86rem;font-weight:600;margin:10px 0 3px;font-family:-apple-system,sans-serif}
+input,select,textarea{width:100%;padding:9px 11px;border:1px solid var(--border);border-radius:9px;font:inherit;font-size:.95rem;background:#fffdf7}
+textarea{min-height:90px}textarea.tall{min-height:220px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:680px){.row{grid-template-columns:1fr}}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:9px;padding:10px 18px;cursor:pointer;font-family:-apple-system,sans-serif;font-weight:600;font-size:.92rem}
+.btn:hover{filter:brightness(1.08)}.btn:disabled{opacity:.55;cursor:wait}
+.btn.alt{background:var(--accent2)}.btn.ghost{background:#efe8d8;color:var(--ink);border:1px solid var(--border)}.btn.small{padding:5px 11px;font-size:.82rem}
+.btns{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0 18px;font-family:-apple-system,sans-serif}
+.tabs button{border:1px solid var(--border);background:#fffdf7;border-radius:99px;padding:8px 16px;cursor:pointer;font-size:.88rem}
+.tabs button.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.mode{display:none}.mode.active{display:block}
+.banner{padding:12px 15px;border-radius:9px;margin-bottom:14px;font-size:.9rem;font-family:-apple-system,sans-serif}
+.banner.error{background:#fdeceb;border:1px solid #f3b8b3;color:var(--bad)}
+.banner.ok{background:#e9f6ec;border:1px solid #b5dcbf;color:var(--good)}
+.banner.info{background:#eef2fb;border:1px solid #c3d2f0;color:#274b8f}
+.score{font-size:2rem;font-weight:bold;color:var(--accent)}
+.issue{padding:8px 12px;border-radius:8px;margin:5px 0;font-size:.9rem;font-family:-apple-system,sans-serif}
+.issue.blocker{background:#fdeceb;border-left:4px solid var(--bad)}
+.issue.warning{background:#fff6dd;border-left:4px solid var(--warn)}
+.issue.pass{background:#eef7f0;border-left:4px solid var(--good)}
+table{width:100%;border-collapse:collapse;font-size:.9rem}td,th{border-bottom:1px solid var(--border);padding:6px 8px;text-align:left;vertical-align:top}
+.chip{display:inline-block;background:#efe8d8;border-radius:99px;padding:2px 10px;font-size:.78rem;font-family:-apple-system,sans-serif;margin:2px}
+pre{background:#22201b;color:#f3ead2;padding:16px;border-radius:10px;overflow:auto;font-size:.82rem;white-space:pre-wrap}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.kbox{border:1px solid var(--border);border-radius:10px;padding:13px;background:#fffdf7}
+.kbox b{font-family:-apple-system,sans-serif;font-size:.92rem}
+details{margin:8px 0}summary{cursor:pointer;font-family:-apple-system,sans-serif;font-weight:600}
+.progressbar{height:10px;background:#e9e2cf;border-radius:99px;overflow:hidden;margin:8px 0}
+.progressbar div{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:26px}
+.skip{position:absolute;left:-9999px;top:0;background:#111;color:#fff;padding:10px 18px;z-index:99;border-radius:0 0 10px 0}
+.skip:focus{left:0}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid #1f5c4d;outline-offset:2px;border-radius:6px}
+.tip{background:#eef6f1;border:1px solid #bcd8c6;border-left:4px solid var(--accent2);border-radius:9px;padding:11px 14px;margin:12px 0;font-size:.9rem}
+.tip b{font-family:-apple-system,sans-serif}
+.warnbox{background:#fff6dd;border:1px solid #ecd28a;border-radius:9px;padding:11px 14px;margin:12px 0;font-size:.9rem}
+.stepper{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.step{flex:1 1 90px;text-align:center;border:1px solid var(--border);border-radius:10px;padding:8px 4px;font-size:.74rem;font-family:-apple-system,sans-serif;background:#fffdf7}
+.step.done{background:#e9f6ec;border-color:#9fd0ab}
+.step.now{background:#fff3df;border-color:var(--accent);font-weight:700}
+.step .n{display:block;font-size:1.05rem}
+.specbox{border:2px dashed #b4610f;border-radius:10px;padding:14px;background:#fffdf7}
+.coverdiagram{display:flex;border:2px solid #222;border-radius:6px;overflow:hidden;margin:12px 0;font-family:-apple-system,sans-serif;font-size:.72rem;text-align:center}
+.coverdiagram .back{background:#f3ead2;flex:1;padding:12px 6px;position:relative;min-height:120px}
+.coverdiagram .spine{background:#22201b;color:#fff;width:26px;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl}
+.coverdiagram .front{background:linear-gradient(135deg,#b4610f,#1f5c4d);color:#fff;flex:1;padding:12px 6px;display:flex;align-items:center;justify-content:center}
+.barcode{position:absolute;right:8px;bottom:8px;background:#fff;color:#111;padding:4px 7px;border:1px solid #111;font-size:.62rem}
+.aff{background:#fff6dd;border:1px solid #ecd28a;border-radius:9px;padding:12px 14px;font-size:.88rem;margin:12px 0}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+body.large-text{font-size:118%} body.large-text input,body.large-text select,body.large-text textarea{font-size:1.05rem}
+body.xlarge-text{font-size:135%} body.xlarge-text input,body.xlarge-text select,body.xlarge-text textarea{font-size:1.12rem}
+@media (max-width:680px){
+  body{padding:12px 8px 60px}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px}
+  .tabs button{flex:0 0 auto;min-height:44px}
+  .btn{min-height:44px}
+  .card{padding:15px}
+  table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  input,select,textarea{font-size:16px} /* stops iOS auto-zoom on focus */
+  .stepper{flex-wrap:nowrap;overflow-x:auto}
+  .step{flex:0 0 96px}
+}
+
+
+</style>
+</head>
+<body>
+<a class="skip" href="#app-root">Skip to main content</a>
+<div class="wrap">
+<header>
+<h1>📚 KDP Book Studio</h1>
+<p class="sub">Research a niche → score the hook → outline → write chapter by chapter (with a memory that learns your style) → pass the quality + KDP compliance gate → export a publish-ready pack. Private, single file, no account.</p>
+</header>
+<div class="btns" role="group" aria-label="Text size" style="justify-content:flex-end;margin-top:0">
+<button class="btn small ghost" data-action="a11y-size" data-size="normal">A Text</button>
+<button class="btn small ghost" data-action="a11y-size" data-size="large">A+ Larger text</button>
+<button class="btn small ghost" data-action="a11y-size" data-size="xlarge">A++ Largest</button></div>
+<nav class="tabs" id="tabs" role="tablist" aria-label="Book studio sections"></nav>
+<main id="app-root"><div id="banner-slot" aria-live="polite" aria-atomic="true"></div><section id="tab-concept" class="mode"></section><section id="tab-write" class="mode"></section><section id="tab-quality" class="mode"></section><section id="tab-publish" class="mode"></section><section id="tab-models" class="mode"></section><section id="tab-library" class="mode"></section><section id="tab-copy" class="mode"></section><section id="tab-cover" class="mode"></section><section id="tab-keywords" class="mode"></section><section id="tab-help" class="mode"></section><section id="tab-legal" class="mode"></section></main>
+<footer><p>Education/tool only — always re-check the live rules at <b>kdp.amazon.com/help</b> before publishing. Rules change; the checker is a pre-flight, not a guarantee of approval.</p>
+<p style="margin-top:8px"><b>Affiliate disclosure:</b> This page contains affiliate links, including the <a href="https://olspacademy.com/c/promoting-megalink" target="_blank" rel="sponsored noopener">OLSP MegaLink</a>. If you buy through them we may earn a commission at no extra cost to you. Amazon links, where used, carry tag <b>deantips20-20</b>. Read our <button class="btn small ghost" data-action="goto-legal">Terms, Privacy & Affiliate Disclosure</button></p></footer>
+</div>
+<script id="kdp-app">
+(function () {
+'use strict';
+/* ================= PURE LOGIC ================= */
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function wordsOf(t){const m=String(t||'').toLowerCase().match(/[a-z0-9']+/g);return m||[];}
+function wordCount(t){return wordsOf(t).length;}
+function sentencesOf(t){const m=String(t||'').match(/[^.!?]+[.!?]+/g);return m?m.map(s=>s.trim()).filter(Boolean):[];}
+function syllables(w){w=String(w||'').toLowerCase().replace(/[^a-z]/g,'');if(!w)return 0;if(w.length<=3)return 1;const groups=w.replace(/e$/,'').match(/[aeiouy]+/g);return Math.max(1,groups?groups.length:1);}
+function analyzeText(text){
+  const t=String(text||'');const ws=wordsOf(t);const sents=sentencesOf(t);
+  const totalSyll=ws.reduce((a,w)=>a+syllables(w),0);
+  const flesch=(ws.length&&sents.length)?Math.round(206.835-1.015*(ws.length/sents.length)-84.6*(totalSyll/ws.length)):0;
+  const sentLens=sents.map(s=>wordCount(s));const avg=sentLens.length?sentLens.reduce((a,b)=>a+b,0)/sentLens.length:0;
+  const seen={},dups=[];sents.forEach(s=>{const k=s.toLowerCase().replace(/\s+/g,' ').trim();if(k.length>25){if(seen[k]&&!dups.includes(s))dups.push(s);seen[k]=1;}});
+  const freq={};ws.forEach(w=>{if(w.length>3)freq[w]=(freq[w]||0)+1;});
+  const topWords=Object.keys(freq).sort((a,b)=>freq[b]-freq[a]).slice(0,8).map(w=>({word:w,count:freq[w]}));
+  const CLICHES=['in today\'s fast-paced world','delve into','unlock the secrets','game-changer','game changer','tapestry','in conclusion, it is important','without further ado','little did they know','in the realm of','furthermore','moreover, it is worth noting','when it comes to'];
+  const low=t.toLowerCase();const cliches=CLICHES.filter(c=>low.indexOf(c)>-1);
+  return {words:ws.length,sentences:sents.length,flesch:Math.max(0,Math.min(100,flesch)),avgSentence:+avg.toFixed(1),duplicateSentences:dups,topWords,cliches,readingMinutes:Math.max(0,Math.round(ws.length/200))};
+}
+/* ---------- niche + hook scoring (deterministic) ---------- */
+function clamp100(n){n=+n||0;return Math.max(0,Math.min(100,n));}
+function scoreNiche(f){
+  f=f||{};const demand=clamp100(f.demand),comp=clamp100(f.competition);
+  const mid=(clamp100(f.monetize)+clamp100(f.evergreen)+clamp100(f.passion))/3;
+  const diff=clamp100(f.difficulty); // production difficulty: higher = harder/slower
+  const score=Math.round(demand*0.35+(100-comp)*0.25+mid*0.30+(100-diff)*0.10);
+  const verdict=score>=72?'Strong bet — proven demand, manageable competition.':score>=55?'Workable — needs a sharper angle or better packaging than rivals.':score>=40?'Weak — only with a very specific underserved angle.':'Avoid as a first book — low demand or brutal competition.';
+  const flags=[];
+  if(demand<35)flags.push('Demand looks thin: check the top 10 rivals actually sell (BSR + reviews).');
+  if(comp>75)flags.push('Very crowded: you will need a differentiated promise, series plan, or better cover/metadata.');
+  if(clamp100(f.monetize)<40)flags.push('Weak willingness-to-pay: consider box sets, workbooks, or a higher-value format.');
+  return {score,verdict,flags};
+}
+const BENEFIT_WORDS=['lose','gain','make','save','grow','build','fix','stop','quit','master','learn','earn','sleep','feel','recover','double','transform','finally','in 30 days','step-by-step','without'];
+const BANNED_CLAIMS=['#1 bestseller','guaranteed','cure ','miracle','100% guaranteed','amazon bestseller','official'];
+function scoreHook(title,subtitle,audience){
+  const t=String(title||''),s=String(subtitle||'');let score=0;const notes=[];
+  if(t.trim())score+=15;else notes.push('Missing title.');
+  if(t.length>=25&&t.length<=90){score+=15;}else if(t)notes.push('Title sweet spot is roughly 25–90 characters: long enough to promise, short enough to scan.');
+  if(s.trim())score+=15;else notes.push('Add a subtitle that states the concrete outcome + who it is for.');
+  const blob=(t+' '+s).toLowerCase();
+  if(BENEFIT_WORDS.some(w=>blob.indexOf(w)>-1))score+=20;else notes.push('No outcome/benefit verb found (make, save, fix, stop, finally…). Readers buy outcomes, not topics.');
+  if(/\d/.test(blob))score+=12;else notes.push('A specific number (days, steps, pounds, chapters) makes a promise feel real.');
+  if(audience&&blob.indexOf(String(audience).toLowerCase().split(' ')[0])>-1)score+=13;else if(audience)notes.push('Audience not echoed in title/subtitle — mirror their words.');
+  if(/\?|secret|mistake|never|stop/.test(blob))score+=10;else notes.push('Add a curiosity gap: a mistake, secret, or question the book answers.');
+  const banned=BANNED_CLAIMS.filter(b=>blob.indexOf(b)>-1);
+  if(banned.length){score-=30;notes.push('Risky claim(s): '+banned.join(', ')+' — KDP/Amazon may reject misleading or unprovable claims. Remove.');}
+  if(t.length>200)notes.push('BLOCKER: title over 200 characters (KDP limit).');
+  if(s.length>200)notes.push('BLOCKER: subtitle over 200 characters (KDP limit).');
+  score=clamp100(score);
+  const grade=score>=75?'A — publishable promise':score>=55?'B — good bones, sharpen it':score>=35?'C — vague; rework before writing':'D — will not sell as-is';
+  return {score,grade,notes,bannedClaims:banned};
+}
+/* ---------- KDP compliance + quality checker ---------- */
+const HEALTH_WORDS=['lose weight','diet','cancer','diabetes','depression','anxiety','cure','treat','supplement','blood pressure','mental health'];
+const FINANCE_WORDS=['invest','stock','crypto','trading','retire','tax','income strategy','make money'];
+function kdpCheck(p){
+  p=p||{};const issues=[];const add=(level,msg)=>issues.push({level,msg});
+  const title=String(p.title||''),sub=String(p.subtitle||''),desc=String(p.description||'');
+  const body=(p.chapters||[]).map(c=>String(c.text||'')).join('\n');const all=title+' '+sub+' '+desc+' '+body;const low=all.toLowerCase();
+  const stats=analyzeText(body);
+  if(!title.trim())add('blocker','No title yet.');
+  if(title.length>200)add('blocker','Title exceeds KDP 200-character limit ('+title.length+').');
+  if(sub.length>200)add('blocker','Subtitle exceeds KDP 200-character limit ('+sub.length+').');
+  if(!sub.trim())add('warning','No subtitle. A benefit-led subtitle is the #1 click driver after the cover.');
+  if(desc.trim().length<150)add('warning','Description is under 150 characters — KDP allows up to 4,000. Write a selling description (hook, who it is for, what they get, credibility, call to action).');
+  if(/<[^>]+>/.test(desc))add('warning','HTML tags detected in description — KDP allows only a small supported set; strip the rest.');
+  const kws=(p.keywords||[]).filter(Boolean);
+  if(kws.length>7)add('blocker','More than 7 keyword slots ('+kws.length+'). KDP allows 7 — combine the rest into phrases.');
+  kws.forEach(k=>{if(String(k).length>50)add('warning','Keyword phrase over 50 characters: "'+String(k).slice(0,40)+'…" — trim it.');});
+  const seenKw={},dups=[];(kws.join(' ').toLowerCase().match(/[a-z0-9]+/g)||[]).forEach(w=>{if(seenKw[w]&&['book','books','guide','the','and','for'].indexOf(w)===-1&&!dups.includes(w))dups.push(w);seenKw[w]=1;});
+  if(dups.length)add('warning','Keyword stuffing risk — repeated word(s): '+dups.join(', ')+'. KDP rejects keyword stuffing. Use distinct phrases.');
+  if(/keyword|bestseller|#1|free download/i.test(title+' '+sub))add('blocker','Title/subtitle contains banned promotional wording (e.g. “bestseller”, “free”). Remove — Amazon prohibits this in metadata.');
+  BANNED_CLAIMS.slice(0,4).forEach(b=>{if(low.indexOf(b)>-1)add('warning','Possible misleading claim near "'+b.trim()+'". Only claim what you can substantiate.');});
+  const isHealth=HEALTH_WORDS.some(w=>low.indexOf(w)>-1),isFin=FINANCE_WORDS.some(w=>low.indexOf(w)>-1);
+  if((isHealth||isFin)&&!p.disclaimerAck)add('warning','Health/finance territory detected and no disclaimer acknowledged. Add a clear "not medical/financial advice" disclaimer page and qualify claims.');
+  if(!p.aiDisclosure)add('warning','AI disclosure not marked. Amazon REQUIRES authors to disclose AI-generated content (text/images/translations) when publishing or republishing. AI-assisted (editing/ideation) does not require disclosure — but if the prose is AI-generated, tick the box in KDP. When in doubt, disclose.');
+  if(body.trim().length<2000)add('warning','Manuscript looks very short ('+stats.words+' words). Thin/low-content AI books are heavily scrutinised; readers refund short books. Aim for complete, useful coverage.');
+  (p.chapters||[]).forEach((c,i)=>{if(!String(c.text||'').trim())add('warning','Chapter '+(i+1)+' ("'+(c.title||'untitled')+'") is empty.');});
+  if(stats.duplicateSentences.length)add('warning',stats.duplicateSentences.length+' duplicated sentence(s) detected — repetition reads as AI filler and tanks reviews. Rewrite one instance.');
+  if(stats.cliches.length)add('warning','AI-tell cliché(s) found: '+stats.cliches.join('; ')+'. Replace with your own concrete voice.');
+  if(stats.sentences>=8&&stats.avgSentence>26)add('warning','Average sentence is '+stats.avgSentence+' words — long, breathless sentences hurt readability. Vary length; break some up.');
+  if(/lorem ipsum|TODO|TBD|\[insert/i.test(body))add('blocker','Placeholder text (TODO / lorem ipsum / [insert…]) found in manuscript.');
+  if(/\b(placeholder|your name here)\b/i.test(all))add('warning','Placeholder wording found — personalise before publishing.');
+  if(!p.copyrightPage)add('warning','Copyright page not marked done. Include: © year + author, ISBN (if any), AI-content statement if applicable, disclaimer if health/finance.');
+  if(!p.coverDone)add('warning','Cover not marked done. Specs: 2560×1600 px minimum, 300 DPI, RGB, JPEG/TIFF, spine width by page count/trim/paper. No misleading imagery, no Amazon marks, no “#1 bestseller” bursts.');
+  try{checkInterior(p).issues.forEach(i=>add(i.level,i.msg));}catch(e){}
+  try{lengthAdvice(p).issues.forEach(i=>add(i.level,i.msg));}catch(e){}
+  try{const h=analyzeHuman(body);if(body.trim().length>500&&h.score<55)add('warning','Human voice check: '+h.score+'/100 ('+h.grade+'). Top AI tells: '+h.tells.slice(0,4).join(', ')+'. Open Write tab, analyse a chapter, then use Humanise -- KDP readers refund slop.');}catch(e){}
+  if(!p.proofDone)add('warning','Proof copy not marked done. Always order a physical proof to check trim, margins (0.25"+, gutter for 100+pp), fonts embedded, and page numbers.');
+  if(!issues.some(i=>i.level==='blocker'))add('pass','No blockers found by the pre-flight. Still proof it yourself — automated checks cannot judge accuracy or taste.');
+  if(stats.words>=8000)add('pass','Manuscript length '+stats.words+' words — substantial enough to feel like a real book.');
+  const blockers=issues.filter(i=>i.level==='blocker').length,warnings=issues.filter(i=>i.level==='warning').length;
+  const readiness=Math.max(0,100-blockers*25-warnings*5);
+  return {issues,blockers,warnings,readiness,stats,verdict:blockers?'NOT READY — fix blockers first':readiness>=80?'Close — clear the warnings, then proof':'In progress — work through the warnings'};
+}
+/* ---------- no-key outline/hook generators ---------- */
+const HOOK_FORMULAS=[
+ {name:'Outcome + timeframe',make:(a,o)=>o+' in 30 Days: A Step-by-Step Guide for '+a},
+ {name:'Mistake / secret',make:(a,o)=>'The '+(o.split(' ')[0]||'Big')+' Mistakes '+a+' Make — And How to Fix Them Fast'},
+ {name:'Problem → promise',make:(a,o)=>'Stop Struggling With '+o+': Practical Steps for '+a},
+ {name:'Numbered system',make:(a,o)=>'7 Simple Steps to '+o+' (Even If You Are Starting From Zero)'},
+ {name:'Question hook',make:(a,o)=>'Want '+o+' Without the Overwhelm? Start Here, '+a}];
+function generateHooks(audience,outcome){const a=String(audience||'Busy Beginners').trim(),o=String(outcome||'Getting Results').trim();return HOOK_FORMULAS.map(f=>({formula:f.name,title:f.make(a,o)}));}
+const OUTLINE_TEMPLATES={
+ nonfiction:['Introduction: the problem, your promise, who this is for','Chapter 1: The mindset / foundation shift','Diagnosis: where readers get stuck (and why it is not their fault)','The core framework / system, step by step','Worked example / story: framework in action','The common pitfalls + how to avoid each one','Advanced tactics once the basics stick','Your 30-day action plan','Troubleshooting: FAQs and edge cases','Conclusion: next steps + encouragement'],
+ fiction:['Opening hook: protagonist in trouble, world established fast','Inciting incident: the thing that cannot be undone','Rising stakes 1: first attempt fails in an interesting way','Midpoint twist: the goal changes meaning','Dark moment: all seems lost, character flaw exposed','Climax: protagonist acts differently — growth pays off','Resolution: new normal + a satisfying final image']};
+function generateOutline(kind,topic){const base=OUTLINE_TEMPLATES[kind==='fiction'?'fiction':'nonfiction']||OUTLINE_TEMPLATES.nonfiction;return base.map((t,i)=>({title:t.replace(/framework/g,topic?('framework for '+topic):'framework'),purpose:i===0?'Hook the reader and state the promise.':'Deliver one clear step toward the promised outcome.',hookIdea:'',status:'planned',text:''}));}
+/* ---------- AI: providers, roles, prompts, call ---------- */
+const PROVIDERS={
+ openrouter:{label:'OpenRouter (one key → Claude, GPT, Gemini, DeepSeek…)',url:'https://openrouter.ai/api/v1/chat/completions',defModel:'anthropic/claude-sonnet-4.5',models:['anthropic/claude-sonnet-4.5','openai/gpt-5','google/gemini-2.5-pro','deepseek/deepseek-chat']},
+ openai:{label:'OpenAI direct',url:'https://api.openai.com/v1/chat/completions',defModel:'gpt-5',models:['gpt-5','gpt-5-mini','gpt-4.1']},
+ deepseek:{label:'DeepSeek direct (cheap drafting)',url:'https://api.deepseek.com/chat/completions',defModel:'deepseek-chat',models:['deepseek-chat','deepseek-reasoner']}};
+const ROLE_PRESETS={
+ strategist:{label:'Strategist / researcher',rec:'google/gemini-2.5-pro (OpenRouter) or GPT-5',why:'Long-context research, rival teardown, positioning. Reasoning models argue better about markets.'},
+ drafter:{label:'Drafter (prose)',rec:'anthropic/claude-sonnet-4.5 (OpenRouter)',why:'Most human-feeling long prose, best at voice, dialogue and not sounding like a template.'},
+ editor:{label:'Editor / polisher',rec:'anthropic/claude-sonnet-4.5 or openai/gpt-5',why:'Cutting repetition, tightening sentences, keeping your voice while removing AI tells.'},
+ qa:{label:'QA / fact-checker',rec:'deepseek-reasoner or GPT-5',why:'Cheap/long reasoning for claim lists: “flag anything unverified”. Then YOU verify it.'}};
+const DEFAULT_SETTINGS={provider:'openrouter',model:'',apiKey:'',temperature:0.7};
+function resolveModel(settings){const pr=PROVIDERS[settings.provider]||PROVIDERS.openrouter;if(!settings.model||Object.values(PROVIDERS).some(p=>p.defModel===settings.model))return pr.defModel;return settings.model;}
+async function callAI(messages,settings,fetchImpl){
+  const s=Object.assign({},DEFAULT_SETTINGS,settings||{});const pr=PROVIDERS[s.provider]||PROVIDERS.openrouter;
+  if(!s.apiKey)throw new Error('No API key saved. Add one in Models — or keep using the built-in templates (no key needed).');
+  const f=fetchImpl||(typeof fetch!=='undefined'?fetch:null);if(!f)throw new Error('fetch unavailable in this environment.');
+  const res=await f(pr.url,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+s.apiKey},body:JSON.stringify({model:resolveModel(s),messages,temperature:s.temperature})});
+  if(!res.ok){const map={401:'API key rejected (401) — check the key for the selected provider.',403:'Forbidden (403) — wrong key scope or model access.',402:'Insufficient credits (402) — top up the provider.',429:'Rate limited (429) — wait a moment and retry.'};throw new Error(map[res.status]||('Provider error ('+res.status+').'));}
+  const data=await res.json();const content=data&&data.choices&&data.choices[0]&&data.choices[0].message?data.choices[0].message.content:'';
+  if(!content)throw new Error('The model returned an empty reply. Try again or pick another model.');
+  return content;
+}
+function parseLooseJson(text){
+  const t=String(text||'');const start=t.indexOf('{');const end=t.lastIndexOf('}');
+  if(start>-1&&end>start){try{return JSON.parse(t.slice(start,end+1));}catch(e){}}
+  return null;
+}
+function lessonsBlock(p){const l=(p&&p.lessons)||[];if(!l.length)return '(no lessons recorded yet — add what worked/did not work after each chapter; the AI will use them)';return l.map((x,i)=>(i+1)+'. '+x).join('\n');}
+function bibleBlock(p){return String((p&&p.continuityBible)||'').trim()||'(empty — set voice, audience, key terms, characters/facts that must stay consistent)';}
+function chapterPrompt(p,chapter,previousSummary){
+  return 'Write ONE chapter of a book that must sell on Amazon KDP and pass human review.\n\n'
+  +'BOOK: "'+(p.title||'(working title)')+'" — '+(p.subtitle||'')+'\nAudience: '+(p.audience||'general readers')+'. Promise: '+(p.promise||'a clear outcome')+'.\n'
+  +'Genre/type: '+(p.bookType||'nonfiction')+'. Niche: '+(p.niche||'')+'.\n\n'
+  +'CONTINUITY BIBLE (obey exactly):\n'+bibleBlock(p)+'\n\n'
+  +'LESSONS LEARNED FROM PREVIOUSLY WRITTEN CHAPTERS (apply these — do not repeat rejected mistakes):\n'+lessonsBlock(p)+'\n\n'
+  +(previousSummary?('SUMMARY OF WHAT CAME BEFORE:\n'+previousSummary+'\n\n'):'')
+  +'CHAPTER TO WRITE: "'+chapter.title+'"\nPurpose: '+(chapter.purpose||'')+'\nHook idea: '+(chapter.hookIdea||'open with tension or a concrete scene/claim')+'\n\n'
+  +'WINNING KEYWORDS FOR THIS BOOK (weave the top 1-2 phrasings naturally into headings, examples or transitions where they genuinely fit -- NEVER stuff, repeat or force them; KDP rejects keyword stuffing):\n'+keywordBlock(p)+'\n\n'
+  +antiSlopBlock(p)+'\n\n'
+  +'RULES: (1) ~1,500-2,500 words. (2) Open with a hook in the first 3 sentences. (3) Write like a knowledgeable human, in the voice in the bible — concrete examples, varied sentence length, zero filler. (4) NEVER invent statistics, citations, quotes or studies — if a claim needs a source, write [VERIFY: …] instead. (5) No banned AI tells (see ANTI-AI-SLOP RULES above), no repetition of earlier chapters, sounds like one human author throughout. (6) End with a reason to read the next chapter. (7) Plain headings only. Output ONLY the chapter text.';
+}
+function researchPrompt(p){
+  return 'You are a KDP market strategist. Analyse this book concept and rivals honestly.\n\nConcept: "'+(p.title||'')+'" — '+(p.subtitle||'')+'\nAudience: '+(p.audience||'')+'. Promise: '+(p.promise||'')+'. Niche: '+(p.niche||'')+'.\n\n'
+  +'Return STRICT JSON only: {"rivals":[{"title":"","angle":"","weakness":""}],"gaps":["specific underserved need a rival misses"],"keywords":["7 buyer-search phrases, distinct, no stuffing"],"categories":["specific KDP category ideas"],"hook":[...],"angle":"the single sharpest positioning angle","risks":["compliance/market risks"]}\nRules: keywords must be phrases buyers actually type, each used at most once across all 7. Do not fabricate sales figures — say what to check in KDP instead.';
+}
+function manuscriptMarkdown(p){
+  let out='# '+(p.title||'Untitled')+'\n';if(p.subtitle)out+='## '+p.subtitle+'\n';
+  out+='\n> Audience: '+(p.audience||'—')+' · Promise: '+(p.promise||'—')+'\n';
+  (p.chapters||[]).forEach((c,i)=>{out+='\n\n---\n\n## '+(i+1)+'. '+c.title+'\n\n'+(c.text||'_Not written yet._');});
+  return out;
+}
+function metadataPack(p){
+  const k=kdpCheck(p);
+  return 'KDP METADATA PACK — '+(p.title||'Untitled')+'\n'+'='.repeat(52)+'\n'
+  +'Title ('+(p.title||'').length+'/200): '+p.title+'\nSubtitle ('+(p.subtitle||'').length+'/200): '+(p.subtitle||'')+'\n'
+  +'Series: '+(p.series||'—')+'\nAuthor: '+(p.author||'—')+'\n\n'
+  +'DESCRIPTION:\n'+(p.description||'(not written)')+'\n\n'
+  +'WINNING KEYWORDS (KDP allows 7 slots):\n'+(p.keywords||[]).map((k,i)=>(i+1)+'. '+k).join('\n')+'\n\n'
+  +'CATEGORIES TO SET IN KDP (pick up to 3, most specific first):\n'+((p.categories||[]).join('\n')||'(not chosen)')+'\n\n'
+  +'PRE-FLIGHT: readiness '+k.readiness+'/100 — '+k.verdict+'\n'+k.issues.map(i=>'['+i.level.toUpperCase()+'] '+i.msg).join('\n')+'\n\n'
+  +'BEFORE YOU CLICK PUBLISH:\n- AI content disclosure: '+(p.aiDisclosure?'marked as AI-generated where applicable — confirm in KDP':'NOT marked — decide honestly: AI-generated text/images/translations MUST be disclosed; AI-assisted need not be.')+'\n'
+  +'- Order a physical proof; check trim/margins/fonts/page numbers.\n- Confirm rights to every image/quote; no trademarked series names in metadata.\n- KDP title-change and content policies apply — re-read the live help pages on publish day.'+'\n\nINTERIOR / COVER SPEC:\n'+JSON.stringify(interiorSpec(p),null,2)+'\n\nCOPY — DESCRIPTION:\n'+buildDescription(p)+'\n\nBENEFIT BULLETS:\n'+buildBenefitBullets(p).map(b=>'• '+b).join('\n');
+}
+
+/* ================= KDP INTERIOR / COVER SPECS ================= */
+const TRIM_SIZES=[
+ {id:'5x8',label:'5" × 8" (12.7 × 20.32 cm)',w:5,h:8,use:'Most popular fiction paperback'},
+ {id:'5.5x8.5',label:'5.5" × 8.5" (13.97 × 21.59 cm)',w:5.5,h:8.5,use:'Fiction / general nonfiction'},
+ {id:'6x9',label:'6" × 9" (15.24 × 22.86 cm)',w:6,h:9,use:'Standard nonfiction & fiction — the safe default'},
+ {id:'6.14x9.21',label:'6.14" × 9.21" (15.6 × 23.39 cm)',w:6.14,h:9.21,use:'Nonfiction with charts/tables'},
+ {id:'6.69x9.61',label:'6.69" × 9.61" (16.99 × 24.41 cm)',w:6.69,h:9.61,use:'Photo-heavy / large-print friendly'},
+ {id:'7x10',label:'7" × 10" (17.78 × 25.4 cm)',w:7,h:10,use:'Workbooks, journals, activity books'},
+ {id:'7.44x9.69',label:'7.44" × 9.69" (18.9 × 24.61 cm)',w:7.44,h:9.69,use:'Textbooks / reference'},
+ {id:'8.5x11',label:'8.5" × 11" (21.59 × 27.94 cm)',w:8.5,h:11,use:'Large workbooks, planners, cookbooks'},
+ {id:'8.5x8.5',label:'8.5" × 8.5" square (21.59 × 21.59 cm)',w:8.5,h:8.5,use:'Children\'s / gift / colouring books'},
+ {id:'8x10',label:'8" × 10" (20.32 × 25.4 cm)',w:8,h:10,use:'Colouring & activity books'}];
+function trimById(id){return TRIM_SIZES.find(x=>x.id===id)||TRIM_SIZES[2];}
+function gutterForPages(pages){pages=+pages||0;if(pages<=0)return 0.375;if(pages<=90)return 0.375;if(pages<=150)return 0.5;if(pages<=300)return 0.625;if(pages<=500)return 0.75;if(pages<=700)return 0.875;return 1.0;}
+function spineWidthInches(pages,paper){const per=(paper==='cream')?0.0025:0.002252;return +(((+pages||0)*per)+0.002).toFixed(4);}
+function coverDimensions(trimId,pages,paper){
+  const tr=trimById(trimId);const spine=spineWidthInches(pages,paper);const bleed=0.125;
+  const fullW=+(tr.w*2+spine+bleed*2).toFixed(3);const fullH=+(tr.h+bleed*2).toFixed(3);
+  return {trim:tr,spineInches:spine,bleedInches:bleed,fullWidthInches:fullW,fullHeightInches:fullH,
+    fullWidthPx:Math.round(fullW*300),fullHeightPx:Math.round(fullH*300),spinePx:Math.round(spine*300),
+    barcode:{widthInches:2,heightInches:1.2,position:'Back cover, bottom-right, inside the safe area — KDP prints the ISBN barcode there; keep this zone completely clear of text/art.'}};
+}
+function interiorSpec(p){
+  p=p||{};const tr=trimById(p.trimSize);const pages=+p.pageCount||0;const gutter=gutterForPages(pages);
+  return {trim:tr,pageCount:pages,paper:p.paper||'white',gutterInches:gutter,
+    margins:{top:0.25,bottom:0.25,outside:0.25,gutter:gutter,bleed:0.125},
+    liveAreaInches:{width:+(tr.w-0.25-gutter).toFixed(2),height:+(tr.h-0.5).toFixed(2)},
+    fonts:[{name:'Georgia',use:'Warm, highly readable serif — great nonfiction/body default',size:'10.5–12pt'},
+      {name:'Garamond / EB Garamond',use:'Elegant book serif, fiction',size:'11–12.5pt'},
+      {name:'Times New Roman',use:'Classic, compact — fits more words per page',size:'10–11pt'},
+      {name:'Arial / Helvetica',use:'Workbooks, children\'s, captions only — rarely body text',size:'11pt+'}],
+    bodySizePt:+(p.fontSize||11),lineSpacing:+(p.lineSpacing||1.3),
+    rules:['Embed ALL fonts in the PDF (PDF/X or embedded subsets) — missing fonts are the #1 proof-print failure.',
+      'Body 10–12pt, line spacing 1.15–1.5, paragraph space-after ~4–6pt OR first-line indent (pick ONE system, be consistent).',
+      'Justified text looks professional in print; left-aligned is easier for large-print/dyslexia-friendly editions.',
+      'Images: 300 DPI at final size, RGB (KDP converts), keep 0.25"+ from trim, captions + alt-text descriptions for accessibility.',
+      'Bleed only if art/photos touch the edge: extend 0.125" beyond trim. Text-only interiors need NO bleed.',
+      'Barcode zone (back cover bottom-right, ~2"×1.2") stays EMPTY — KDP places the barcode. Never put your own barcode, price burst or art there.',
+      'Front cover text: keep title/author inside a 0.25" safe margin; spine text only readable if spine ≥0.25" wide and rotated bottom-to-top (US convention).',
+      'Page numbers: bottom centre or outside edge, starting after front matter; never on chapter-opening pages if your template omits them — be consistent.']};
+}
+function checkInterior(p){
+  const s=interiorSpec(p);const issues=[];
+  if(!p.trimSize)issues.push({level:'warning',msg:'No trim size chosen. Default recommendation: 6"×9" for nonfiction, 5"×8" for fiction. Set it in Quality & Specs — page count, margins and cover all depend on it.'});
+  if(!(+p.pageCount>0))issues.push({level:'warning',msg:'Page count not set — gutter margin and spine width cannot be calculated. Count pages in your proof PDF and enter it in Quality & Specs.'});
+  if(p.paper==='cream'&&s.trim.use.indexOf('Children')>-1)issues.push({level:'warning',msg:'Cream paper is wrong for colouring/children\'s art books — use white paper for accurate colour.'});
+  if((+p.fontSize||11)<9.5)issues.push({level:'warning',msg:'Body font under 9.5pt is hard to read in print and draws "tiny print" reviews. Aim 10–12pt.'});
+  if((+p.fontSize||11)>14)issues.push({level:'warning',msg:'Body font over 14pt inflates page count and print cost — fine for large-print editions (label them as such).'});
+  if((+p.lineSpacing||1.3)<1.1)issues.push({level:'warning',msg:'Line spacing under 1.1 feels cramped on paper. Try 1.15–1.5.'});
+  if(p.imagesDPI&&(+p.imagesDPI)<300)issues.push({level:'blocker',msg:'Interior images below 300 DPI will print blurry/pixelated. Re-export at 300 DPI at final printed size.'});
+  if(!p.fontEmbedded)issues.push({level:'warning',msg:'Fonts not marked embedded. In Word/Canva/InDesign export PDF with fonts embedded, then verify in the KDP previewer and on the physical proof.'});
+  return {spec:s,issues};
+}
+/* ================= WORKFLOW STEPS ================= */
+const WORKFLOW_STEPS=[
+ {id:'niche',label:'Pick a proven niche',done:p=>!!(p.niche&&p.audience)},
+ {id:'hook',label:'Sharpen title + subtitle',done:p=>scoreHook(p.title,p.subtitle,p.audience).score>=55},
+ {id:'outline',label:'Outline the promise',done:p=>(p.chapters||[]).length>=5},
+ {id:'write',label:'Write every chapter',done:p=>(p.chapters||[]).length>0&&(p.chapters||[]).every(c=>String(c.text||'').trim().length>200)},
+ {id:'copy',label:'Description + keywords',done:p=>String(p.description||'').trim().length>=150&&(p.keywords||[]).length>=3},
+ {id:'spec',label:'Trim, fonts, margins set',done:p=>!!(p.trimSize&&+p.pageCount>0&&p.fontEmbedded)},
+ {id:'cover',label:'Cover to spec + barcode zone clear',done:p=>!!p.coverDone},
+ {id:'kdp',label:'Pass the pre-flight',done:p=>kdpCheck(p).blockers===0},
+ {id:'proof',label:'Physical proof approved',done:p=>!!p.proofDone},
+ {id:'launch',label:'Publish + promote series',done:p=>!!(p.proofDone&&p.aiDisclosure!==undefined&&p.copyrightPage)}];
+function workflowProgress(p){const steps=WORKFLOW_STEPS.map(s=>({id:s.id,label:s.label,done:!!s.done(p||{})}));const doneCount=steps.filter(s=>s.done).length;const next=steps.find(s=>!s.done);return {steps,doneCount,total:steps.length,pct:Math.round(doneCount/steps.length*100),next:next||null};}
+/* ================= COPYWRITING LAB ================= */
+function buildDescription(p,tone){
+  const t=String(tone||'pain-agitate-solve');
+  const kwTop=(p.winningKeywords&&p.winningKeywords[0])||(p.keywords&&p.keywords[0])||'';
+  const hook='Are you tired of starting over? '+((p.promise||'Getting a real result')+' — without the overwhelm, guesswork and false starts.')+(kwTop?(' If you have been searching for "'+kwTop+'", start here.'):'' );
+  const body='In this book you will discover a clear, step-by-step path made for '+(p.audience||'beginners')+': what to do first, what to skip, and how to know it is working.';
+  const bullets='Inside you will find:\n• The exact starting point (no experience needed)\n• The mistakes that quietly stall most people — and the fix\n• Simple weekly actions that build momentum\n• Troubleshooting for the moment things get hard\n• A finishing plan so you actually complete what you start';
+  const cta='If you are ready for a practical book that respects your time, scroll up and click "Buy Now" — then start with Chapter 1 today. Your future self will thank you.';
+  if(t==='aida')return hook+'\n\nInterest: '+body+'\n\n'+bullets+'\n\nDesire: '+(p.promise||'The outcome')+' is closer than you think when the steps are in the right order.\n\nAction: '+cta;
+  if(t==='story')return 'It usually starts with one frustrating moment: you know you are capable, but the path forward feels like guesswork.\n\nThis book was written for that moment — for '+(p.audience||'readers')+' who want '+(p.promise||'a clear result')+'.\n\n'+bullets+'\n\n'+cta;
+  return hook+'\n\n'+body+'\n\n'+bullets+'\n\n'+cta;
+}
+function buildBenefitBullets(p){
+  const pr=p.promise||'your goal';const a=p.audience||'beginners';
+  return ['A clear first step you can take today ('+pr+' starts here)','The #1 mistake '+(a)+' make — and how to avoid it from day one','A simple system, not scattered tips you will forget by Friday','What to do when motivation dips (it always does)','A finish-line plan so this book actually changes something','Plain-English explanations — every term defined when it appears'];
+}
+function buildSubtitleVariants(p){
+  const o=p.promise||'Getting the result you want';const a=p.audience||'Beginners';
+  return [o+': A Step-by-Step Guide for '+a,
+    'How '+a+' Can '+o+' in 30 Days (Without Overwhelm)',
+    'The Practical Method for '+a+' Who Want Real Results',
+    o+' — Simple Steps, Real Examples, No Fluff',
+    'A No-Nonsense Plan for '+a+' Ready to Finally Get It Done'];
+}
+function buildAdHeadlines(p){
+  const o=(p.promise||'real results').slice(0,60);
+  return ['Practical guide for busy beginners','Step-by-step: start today, finish strong','Tools, templates & troubleshooting inside','Written in plain English — no jargon','For readers who want '+o,'Order your copy — start Chapter 1 tonight'];
+}
+function launchEmailTemplate(p){
+  return 'Subject: My new book is live — and I wrote it for you\n\nHi {{first_name}},\n\nToday I published "'+(p.title||'my book')+'" — '+(p.subtitle||'')+'.\n\nI wrote it for '+(p.audience||'people')+' who want '+(p.promise||'a real outcome')+' without the usual overwhelm.\n\nGet it here: [YOUR BOOK LINK]\n\nIf it helps you, an honest review makes a bigger difference than you know — thank you.\n\n— '+(p.author||'The author')+'\n\nP.S. Paperback proof-checked. [Affiliate/earnings disclosure if you share links: add your disclosure line here.]';
+}
+function compliantReviewRequest(p){
+  return 'Thank you for reading "'+(p.title||'my book')+'". If the book helped you, a short honest review on Amazon helps other '+(p.audience||'readers')+' find it. Positive or negative, your honest words matter — and no incentive was offered for this review.';
+}
+/* ================= HELP / TIPS DATA ================= */
+const HELP_TIPS={
+ concept:'Tip: open your top 10 rivals and read their 3-star reviews. Every repeated complaint is a chapter your book must win on.',
+ write:'Tip: draft ugly, edit later. Momentum beats perfection — your Lessons log is where each chapter makes the next one better.',
+ copy:'Tip: your description is a sales page, not a summary. Open with their pain in their words, promise one outcome, end with a verb (Click Buy Now).',
+ quality:'Tip: a book that passes this checker can still fail on accuracy. Read it aloud — clunky sentences you stumble on are exactly what readers feel.',
+ specs:'Tip: when in doubt choose 6"×9", Georgia 11pt, 1.3 spacing, white paper for colour, cream for text-only fiction/nonfiction.',
+ publish:'Tip: publish book 1, then immediately start book 2 in the same niche. Series + also-boughts are how authors earn week after week.',
+ models:'Tip: give the drafting model ONE chapter at a time with the Continuity Bible attached. Whole-book prompts produce filler.',
+ cover:'Tip: judge your cover at 80px wide. If the title fails there, fix it before anything else -- Amazon search is a thumbnail contest.',
+ legal:'Tip: honest affiliate and AI disclosures protect your accounts. Readers forgive AI assistance; Amazon does not forgive concealment.'};
+const AFFILIATE={olsp:'https://olspacademy.com/c/promoting-megalink',amazonTag:'deantips20-20',contact:'dean@deanonlinemarketing.com',governing:'England and Wales',owner:'Dean Newlyn',address:'24 Palace Court, 2 The Retreat, Thornton Heath, Surrey, CR7 8LD, United Kingdom'};
+
+
+/* ================= NICHE PROFILES: what sells + KDP expectations per niche ================= */
+/* Ranges are market guidance from typical top-selling KDP books in each shelf -- verify against LIVE rivals before writing. */
+const NICHE_PROFILES=[
+ {id:'selfhelp',label:'Self-Help / Personal Development',match:['self-help','self help','personal development','mindset','habit','productivity','confidence','anxiety','overcome'],
+  idealWords:[30000,60000],idealPages:'160-280 pp at 6x9',minChapters:12,trim:'6x9',paper:'white',font:'Georgia 11pt',
+  sellsBecause:'Readers buy a transformation they can picture: calmer mornings, focus, confidence. One clear promise + daily actions beats theory.',
+  structure:'12-16 short chapters: myth-bust, framework, one habit per chapter, 7-day and 30-day plans at the end.',
+  coverStyle:'Bold title, calm palette, one strong human image or abstract calm art. Subtitle carries the outcome.',
+  priceNote:'Typical indie band $4.99-$12.99 ebook / $12.99-$19.99 paperback -- check your top 10 rivals live.',
+  pitfalls:'Generic mindset fluff with no exercises gets 3-star reviews. Every chapter needs an action, example or worksheet moment.'},
+ {id:'business',label:'Business / Money / Investing',match:['business','money','invest','stock','crypto','trading','marketing','entrepreneur','side hustle','retire','finance'],
+  idealWords:[35000,70000],idealPages:'180-320 pp at 6x9',minChapters:12,trim:'6x9',paper:'white',font:'Georgia 11pt',
+  sellsBecause:'Buyers pay for leverage: a system, checklist or case study that saves them money or time. Credentials + specificity sell.',
+  structure:'Framework first, then worked examples with real numbers (label illustrative ones), pitfalls chapter, 90-day action plan.',
+  coverStyle:'Confident, minimal, high contrast. Author credential line under the title. No get-rich imagery (KDP flags misleading wealth claims).',
+  priceNote:'Buyers tolerate $14.99-$24.99 paperback when value is obvious -- but only with disclaimers and no income promises.',
+  pitfalls:'Promising earnings or returns violates KDP policy and trust. Qualify every claim; add a not-financial-advice disclaimer.'},
+ {id:'health',label:'Health / Wellness / Fitness',match:['health','fitness','diet','weight','yoga','pain','sleep','mental health','wellness','nutrition','pregnancy'],
+  idealWords:[25000,55000],idealPages:'140-260 pp at 6x9 (7x10 for large-print/workbook)',minChapters:10,trim:'6x9',paper:'white',font:'Georgia 11pt',
+  sellsBecause:'Sufferers search by symptom. Mirror their words in title/keywords and give a safe, graded plan they can start today.',
+  structure:'What is happening in the body, red flags (see a doctor), the plan week by week, FAQs, tracker pages.',
+  coverStyle:'Warm, trustworthy, real-life photography. No before/after shock images, no cure claims on the cover.',
+  priceNote:'$9.99-$19.99 paperback typical. Series (beginner + advanced + workbook) is the proven money shape here.',
+  pitfalls:'Disease-cure claims, missing disclaimer, or unsafe advice = rejection risk. Disclaimer page is mandatory in spirit: add it.'},
+ {id:'romance',label:'Romance',match:['romance','love story','romantic','wedding','dating'],
+  idealWords:[50000,90000],idealPages:'240-380 pp at 5x8',minChapters:20,trim:'5x8',paper:'cream',font:'Garamond 11-12pt',
+  sellsBecause:'Readers binge series by trope. Trope in title/subtitle + HEA promise + series branding drives the also-boughts.',
+  structure:'20+ chapters, alternating or single POV, meet-cute by chapter 3, dark moment ~75%, HEA ending. Cliffhangers only mid-series.',
+  coverStyle:'Couple-forward or illustrated trope art, script or elegant font, series banner consistent across books.',
+  priceNote:'$3.99-$5.99 ebook is the binge band; paperback $12.99-$16.99. KU page reads matter more than price here.',
+  pitfalls:'Wrong trope labelling, no HEA for romance readers, and inconsistent series covers kill read-through.'},
+ {id:'thriller',label:'Thriller / Mystery',match:['thriller','mystery','crime','detective','suspense','murder','spy'],
+  idealWords:[60000,95000],idealPages:'280-400 pp at 5x8 or 5.5x8.5',minChapters:25,trim:'5.5x8.5',paper:'cream',font:'Garamond 11pt',
+  sellsBecause:'A hook readers can repeat in one line plus a protagonist they root for. Chapter-end cliffhangers drive page reads.',
+  structure:'25-35 short chapters. Crime/hook in chapter 1, midpoint reversal, short chapters near the climax accelerate the read.',
+  coverStyle:'Dark, high-contrast, one chilling image. Title readable at thumbnail size is non-negotiable in this shelf.',
+  priceNote:'$4.99-$6.99 ebook frontlist band; series box sets monetise backlist strongly.',
+  pitfalls:'Slow first 3 chapters = abandonment. Fair-play clues only; never cheat the mystery solution.'},
+ {id:'scifi',label:'Sci-Fi / Fantasy',match:['science fiction','sci-fi','fantasy','dystopian','space opera','epic'],
+  idealWords:[70000,120000],idealPages:'320-500 pp at 5.5x8.5 or 6x9',minChapters:25,trim:'5.5x8.5',paper:'cream',font:'Garamond 11.5pt',
+  sellsBecause:'World + series promise. Readers invest in trilogies: map, magic/tech rules, and book-1 hook that demands book 2.',
+  structure:'25-40 chapters, world rules shown through action not lectures, midpoint escalation, ending that resolves book 1 AND seeds book 2.',
+  coverStyle:'Painted world art, series-matched spines (readers photograph shelves), clear title over art.',
+  priceNote:'Thick fantasy justifies $5.99-$9.99 ebook. Box sets after book 3 are the profit engine.',
+  pitfalls:'Info-dump openings and inconsistent series look. Keep a series bible -- the app Continuity Bible is exactly for this.'},
+ {id:'kids',label:'Children\'s Books',match:['children','kids','picture book','colouring','coloring','activity book','bedtime'],
+  idealWords:[500,8000],idealPages:'24-40 picture pages (8.5x8.5) or 60-120 activity (7x10)',minChapters:8,trim:'8.5x8.5',paper:'white',font:'Arial 14pt+ (large, friendly)',
+  sellsBecause:'Parents buy by age + theme ("for ages 3-5", bedtime, first words). Read-aloud rhythm and warm art win.',
+  structure:'Picture book: problem, three tries, cosy resolution. Activity: varied puzzles, answer key at back, no duplicates.',
+  coverStyle:'Bright, big title, age badge ("Ages 3-5") is allowed and helps. White paper only for colouring/art.',
+  priceNote:'$6.99-$12.99 paperback typical; activity books sell on page count perceived value.',
+  pitfalls:'Tiny text, dark art, duplicate puzzle pages and AI-garbled letters in images. Proof every page aloud.'},
+ {id:'cookbook',label:'Cookbook / Food',match:['cookbook','recipe','cooking','baking','meal prep','keto','air fryer'],
+  idealWords:[15000,40000],idealPages:'120-250 pp at 7.44x9.69 or 8.5x11',minChapters:10,trim:'7.44x9.69',paper:'white',font:'Georgia 11pt (note: large-print food niche uses 14pt+)',
+  sellsBecause:'A visible result: recipes that work first time, photos, clear servings/times. Niche diets (air fryer, meal prep) dominate searches.',
+  structure:'Use-it-tonight basics, 40+ tested recipes grouped by need, substitutions, storage/reheat notes, index keywords.',
+  coverStyle:'One gorgeous finished-dish photo, big title. Never a stock photo of a dish not in the book (misleading).',
+  priceNote:'$14.99-$29.99 paperback is normal with photos. Print cost rises with colour pages -- check KDP print-cost estimator first.',
+  pitfalls:'Untested recipes, no timings/servings, and low-DPI photos. Test every recipe; shoot at 300 DPI.'},
+ {id:'spirituality',label:'Spirituality / Crystals / Tarot',match:['spiritual','crystal','tarot','astrology','manifest','law of attraction','healing','chakra'],
+  idealWords:[20000,50000],idealPages:'120-240 pp at 6x9',minChapters:10,trim:'6x9',paper:'white',font:'Georgia 11pt',
+  sellsBecause:'Identity + ritual. Readers want beautiful objects (crystals, decks) and simple daily practices they can feel working.',
+  structure:'Foundations, one practice per chapter, how-to-use guides with photos, safety/ethics note, journal prompts.',
+  coverStyle:'Ethereal, luminous, gold/moon motifs, elegant serif. Matches the shelf aesthetic -- browse rivals and match energy, beat quality.',
+  priceNote:'$12.99-$22.99 paperback tolerated when design feels premium. Gift-ability drives Q4 spikes.',
+  pitfalls:'Medical/healing cure claims. Frame as spiritual practice; add a wellness disclaimer.'}];
+function nicheProfileFor(p){
+  if(!p)return null;
+  if(p.nicheProfileId){const m=NICHE_PROFILES.find(x=>x.id===p.nicheProfileId);if(m)return m;}
+  const blob=String(p.niche||'')+' '+String(p.title||'')+' '+String(p.subtitle||'').toLowerCase();
+  return NICHE_PROFILES.find(pr=>pr.match.some(k=>blob.indexOf(k)>-1))||null;
+}
+function lengthAdvice(p){
+  const prof=nicheProfileFor(p);if(!prof)return {profile:null,issues:[],words:0,chapters:0};
+  const chapters=p.chapters||[];const words=chapters.reduce((a,c)=>a+wordCount(c.text),0);
+  const written=chapters.filter(c=>String(c.text||'').trim().length>50).length;
+  const issues=[];
+  if(words<prof.idealWords[0])issues.push({level:'warning',msg:'Length vs niche: "'+prof.label+'" top sellers typically run '+Math.round(prof.idealWords[0]/1000)+'k-'+Math.round(prof.idealWords[1]/1000)+'k words ('+prof.idealPages+'). You are at '+words.toLocaleString()+' words in '+written+' written chapter(s). More chapters are probably needed -- thin books earn refunds and "not worth it" reviews.'});
+  if((chapters.length||0)<prof.minChapters)issues.push({level:'warning',msg:'Chapter count vs niche: "'+prof.label+'" typically uses '+prof.minChapters+'+ chapters. You have '+chapters.length+'. Add chapters (splitting long ones counts) so readers feel steady progress and page reads accumulate.'});
+  if(words>prof.idealWords[1]*1.15)issues.push({level:'warning',msg:'Length vs niche: '+words.toLocaleString()+' words exceeds the typical ceiling for "'+prof.label+'". Over-long books raise print cost and abandonment -- consider splitting into a series (volumes sell better).'});
+  return {profile:prof,issues,words,writtenChapters:written};
+}
+/* ================= ENJOYMENT / READABILITY PER CHAPTER ================= */
+function analyzeEnjoyment(ch,bookType){
+  const text=String((ch&&ch.text)||'');const a=analyzeText(text);const low=text.toLowerCase();
+  let score=50;const fixes=[];
+  const head=wordsOf(text).slice(0,150).join(' ');
+  const hookWords=['but','suddenly','never','secret','mistake','finally','stop','pain','afraid','discover','warning','truth'];
+  const hookHits=hookWords.filter(w=>(' '+head+' ').indexOf(' '+w+' ')>-1).length;
+  if(hookHits>=2)score+=15;else{score-=10;fixes.push('Weak opening: the first 150 words need tension -- a question, a mistake, a vivid moment or a bold claim. Readers decide in the free sample.');}
+  if(wordsOf(text).length<800){score-=15;fixes.push('Chapter is thin ('+a.words+' words). Most KDP niches expect substantial chapters; develop it with an example, scene or exercise.');}
+  if(wordsOf(text).length>4500){score-=10;fixes.push('Chapter is very long ('+a.words+' words). Consider splitting at a natural break -- a cliffhanger midpoint doubles page-read momentum.');}
+  const paras=text.split(/\n\s*\n/).filter(Boolean);
+  const avgPara=paras.length?Math.round(a.words/paras.length):0;
+  if(paras.length>=3&&avgPara>130){score-=10;fixes.push('Wall-of-text alert: average paragraph is '+avgPara+' words. Break paragraphs for breath -- screen readers and tired eyes abandon dense blocks.');}
+  const hasExample=/(for example|for instance|imagine|picture this|consider|story of|case study|step 1|\b\d+\s*(days|minutes|weeks|pounds|dollars|reps|pages))/i.test(text);
+  if(hasExample)score+=12;else{score-=8;fixes.push('No concrete example found. Enjoyable books show, not just tell: add a scene, story, worked example or "imagine this" moment.');}
+  if(bookType==='fiction'){const dialogue=(text.match(/"[^"]+"/g)||[]).length;if(dialogue>=3)score+=10;else{score-=8;fixes.push('Fiction needs dialogue: only '+dialogue+' quoted exchanges detected. Let characters reveal themselves by speaking.');}}
+  else{const questions=(text.match(/\?/g)||[]).length;if(questions>=1)score+=6;else fixes.push('Nonfiction delight trick: ask the reader one direct question ("Sound familiar?") -- it wakes up skimmers.');}
+  const tail=sentencesOf(text).slice(-2).join(' ').toLowerCase();
+  const cliffhanger=/(but|suddenly|however|until|next|tomorrow|did not know|was about to|\?|\.\.\.)/.test(tail);
+  if(cliffhanger)score+=11;else fixes.push('Soft ending: close on a question, reveal or promise of what comes next so the sample converts to a purchase and chapters pull readers on.');
+  if(a.cliches.length){score-=10;fixes.push('AI-tell cliches present: '+a.cliches.join('; ')+'. Rewrite in your own concrete voice.');}
+  if(a.duplicateSentences.length){score-=10;fixes.push(a.duplicateSentences.length+' duplicated sentence(s) -- repetition reads as filler and invites refunds.');}
+  score=Math.max(0,Math.min(100,score));
+  const grade=score>=80?'Unputdownable territory':score>=62?'Enjoyable -- polish the fixes':'Needs work before readers will love it';
+  return {score,grade,fixes,stats:a,hookHits};
+}
+/* ================= COVER STUDIO: spec, layout, check ================= */
+const COVER_GENRES={
+ nonfiction:{label:'Nonfiction / Self-Help',palette:'Teal + warm amber',bg:'#14532d',fg:'#ffffff',accent:'#f59e0b',layout:'Big outcome title top, subtitle promise, author bottom, calm photo/abstract band',imgPrompt:'calm confident person in morning light, soft teal and warm amber tones, serene minimal background, space at top for title text, professional book cover background, no text'},
+ fiction:{label:'Fiction / Thriller',palette:'Deep navy + blood red accent',bg:'#0f172a',fg:'#ffffff',accent:'#ef4444',layout:'Title huge centre over one chilling image, author small at foot',imgPrompt:'dark moody cinematic scene, deep navy shadows, single dramatic light source, fog, thriller novel cover background, no text, no people faces close up'},
+ romance:{label:'Romance',palette:'Blush + gold',bg:'#7f1d3d',fg:'#ffffff',accent:'#fbbf24',layout:'Couple silhouette or illustrated pair, elegant script title, series banner top',imgPrompt:'romantic couple silhouette at golden hour, blush and gold tones, soft bokeh, elegant romance novel cover background, no text'},
+ kids:{label:'Children / Activity',palette:'Bright rainbow on white',bg:'#ffffff',fg:'#1e3a8a',accent:'#f97316',layout:'Giant friendly title, character art, age badge',imgPrompt:'cheerful cartoon animals playing, bright primary colours on clean white background, childrens book illustration, no text'},
+ business:{label:'Business / Money',palette:'Charcoal + electric blue',bg:'#111827',fg:'#ffffff',accent:'#38bdf8',layout:'Minimal, credential line under title, one bold graphic element',imgPrompt:'modern minimal architecture looking up, charcoal and electric blue, lots of clean negative space at top for title, corporate book cover background, no text'},
+ cookbook:{label:'Cookbook',palette:'Warm cream + food colour',bg:'#fff7ed',fg:'#7c2d12',accent:'#ea580c',layout:'Full-bleed finished dish photo, title in a clean band',imgPrompt:'overhead food photography of a beautiful finished dish on rustic table, warm natural light, cookbook cover photo, no text'},
+ spirituality:{label:'Spirituality / Crystals / Tarot',palette:'Deep plum + gold foil',bg:'#2e1065',fg:'#fef3c7',accent:'#f59e0b',layout:'Luminous crystal/moon art, elegant serif title centred',imgPrompt:'glowing amethyst crystals and crescent moon on deep plum background, gold foil sparkle, ethereal tarot deck cover art, no text'}};
+function coverLayout(p){
+  const cov=coverDimensions(p.trimSize,p.pageCount,p.paper);const W=cov.fullWidthInches,H=cov.fullHeightInches;
+  const safe=0.25;const backW=cov.trim.w;const frontX=+(0.125+backW+cov.spineInches).toFixed(4);
+  return {cover:cov,totalWidthInches:W,totalHeightInches:H,
+    back:{x:0.125,y:0.125,w:backW,h:cov.trim.h},
+    spine:{x:0.125+backW,y:0.125,w:cov.spineInches,h:cov.trim.h},
+    front:{x:frontX,y:0.125,w:cov.trim.w,h:cov.trim.h},
+    safeMarginInches:safe,bleedInches:0.125,
+    barcode:{x:+(0.125+backW-cov.barcode.widthInches-0.25).toFixed(3),y:+(H-0.125-cov.barcode.heightInches-0.25).toFixed(3),w:cov.barcode.widthInches,h:cov.barcode.heightInches},
+    titleSafe:{x:frontX+safe,y:0.125+safe,w:cov.trim.w-safe*2,h:cov.trim.h-safe*2}};
+}
+function hexLuminance(hex){const h=String(hex||'').replace('#','');if(h.length<6)return 0;const rgb=[0,2,4].map(i=>parseInt(h.substr(i,2),16)/255);const f=c=>c<=0.03928?c/12.92:Math.pow((c+0.055)/1.055,2.4);return 0.2126*f(rgb[0])+0.7152*f(rgb[1])+0.0722*f(rgb[2]);}
+function contrastRatio(a,b){const l1=hexLuminance(a),l2=hexLuminance(b);const hi=Math.max(l1,l2),lo=Math.min(l1,l2);return +(((hi+0.05)/(lo+0.05)).toFixed(2));}
+function coverCheck(p,cover){
+  cover=cover||{};const issues=[];const add=(l,m)=>issues.push({level:l,msg:m});
+  const lay=coverLayout(p);const cov=lay.cover;const genre=COVER_GENRES[cover.genre]||COVER_GENRES.nonfiction;
+  if(!String(p.title||'').trim())add('blocker','Cover blocker: no title. KDP requires the cover to carry title + author exactly as in metadata.');
+  if(!String(p.author||'').trim())add('warning','No author name set -- the printed cover must show the author name matching your KDP account. Add it in Publish Pack.');
+  if(cov.fullWidthPx<2560||cov.fullHeightPx<1600)add('blocker','Cover is '+cov.fullWidthPx+'x'+cov.fullHeightPx+'px -- KDP minimum is 2560x1600px at 300 DPI. Export via Download PNG in Cover Studio (it renders at full spec size).');
+  if(!(+p.pageCount>0))add('warning','Page count unknown: spine width is estimated. Enter the exact proof page count in Quality & Specs or the spine/back-cover alignment will drift.');
+  if(cov.spineInches<0.25)add('warning','Spine is '+cov.spineInches+'" -- too thin for legible spine text. KDP allows spine text from ~0.25"; below that, leave the spine blank (front/back still print fine).');
+  else add('pass','Spine '+cov.spineInches+'" wide -- spine title/author text is allowed (rotated bottom-to-top, US convention).');
+  add('pass','Full cover with bleed: '+cov.fullWidthInches+'" x '+cov.fullHeightInches+'" ('+cov.fullWidthPx+'x'+cov.fullHeightPx+'px @300dpi). File: JPG or TIFF, RGB.');
+  add('pass','Barcode zone reserved at back-cover bottom-right ('+cov.barcode.widthInches+'"x'+cov.barcode.heightInches+'") -- KDP prints the ISBN barcode there. Keep it empty.');
+  const cr=contrastRatio(genre.fg,genre.bg);
+  if(cr<4.5)add('warning','Title contrast is low ('+cr+':1 for the '+genre.label+' template). Commercial covers need thumbnail-legible titles -- switch palette in Cover Studio.');
+  else add('pass','Title/background contrast '+cr+':1 -- legible at thumbnail size, which is how most buyers first see you.');
+  if(String(p.title||'').length>55)add('warning','Title is long for a cover ('+String(p.title).length+' chars). At Amazon thumbnail size long titles blur -- check the thumbnail strip in Cover Studio; shorten the cover title (metadata can stay full).');
+  if(/bestseller|#1|guaranteed|free\b/i.test(String(p.title||'')+' '+String(p.subtitle||'')))add('blocker','Promotional wording on the cover/metadata ("bestseller", "#1", "guaranteed") is prohibited by Amazon and gets covers rejected. Remove it.');
+  if(String(p.description||'').trim().length<150)add('warning','Back cover is weak: KDP buyers flip the book. Add a 150+ character blurb (use Copy Lab) -- hook, bullets, credibility, call to action.');
+  if(cover.usesAIImage&&!p.aiDisclosure)add('warning','AI-generated cover art must be disclosed to Amazon in KDP (AI-generated images count). Tick the AI disclosure in Publish Pack.');
+  if(!cover.usesAIImage&&cover.usesAIImage===false)add('pass','Cover art marked as human-made/no AI generation -- no image disclosure needed for the cover.');
+  add('pass','Safe margins applied: all text kept 0.25" inside trim; bleed 0.125" on all sides; no text in the barcode zone.');
+  const blockers=issues.filter(i=>i.level==='blocker').length;
+  return {issues,blockers,layout:lay,genre,verdict:blockers?'COVER NOT READY -- fix blockers':'Cover spec-clean -- still eyeball the proof (KDP makes no unconditional promises; approval is always Amazon final call)'};
+}
+function coverImagePrompt(p,cover){
+  cover=cover||{};const g=COVER_GENRES[cover.genre]||COVER_GENRES.nonfiction;
+  return 'Book cover BACKGROUND (no text -- text is added separately so it stays crisp): '+g.imgPrompt+'. Genre: '+g.label+'. Book: "'+(p.title||'')+'" -- '+(p.subtitle||'')+'. Mood/palette: '+g.palette+'. Composition: leave the top third clean and darker/lighter for a huge legible title, keep edges bleed-safe (art continues past every edge), high resolution, print-ready. AVOID: any words or letters, watermarks, logos, celebrity faces, misleading imagery, busy detail behind the title area.';
+}
+/* ================= MODEL ROUTING: right AI for each job ================= */
+const MODEL_GUIDE=[
+ {task:'Market & rival research',model:'Gemini 2.5 Pro or GPT-5 (OpenRouter)',temp:0.4,why:'Long-context reasoning over rival teardowns; flags gaps instead of flattering you.'},
+ {task:'Outline & positioning',model:'GPT-5 or Gemini 2.5 Pro',temp:0.6,why:'Structuring argument and chapter logic is where reasoning models earn their keep.'},
+ {task:'Fiction prose & dialogue',model:'Claude Sonnet 4.5 (OpenRouter)',temp:0.85,why:'Most human voice, best subtext in dialogue, least template-smell across long chapters.'},
+ {task:'Nonfiction drafting',model:'Claude Sonnet 4.5 (economy: DeepSeek Chat)',temp:0.7,why:'Warm expert voice and clean structure. DeepSeek drafts 80% as well at a fraction of cost for volume.'},
+ {task:'Editing & polish',model:'Claude Sonnet 4.5 or GPT-5',temp:0.4,why:'Low temperature follows your voice/lesson rules instead of rewriting into its own style.'},
+ {task:'QA / claim flagging',model:'DeepSeek Reasoner or GPT-5',temp:0.2,why:'Cheap dogged reasoning: list every claim needing verification. You still verify them.'},
+ {task:'Cover image prompt + art direction',model:'Your image tool (Artistly / any generator) with Cover Studio prompt',temp:0.7,why:'Generate text-free art, add type in Cover Studio at 300 DPI so letters never garble.'},
+ {task:'Metadata, keywords & description',model:'GPT-5 or Claude Sonnet at temp 0.5',temp:0.5,why:'Precise constraint-following (7 keywords, no stuffing, no banned claims) -- then this app re-checks it.'}];
+function recommendModel(task){
+  const m=MODEL_GUIDE.find(g=>g.task.toLowerCase().indexOf(String(task||'').toLowerCase().split(' ')[0])>-1)||MODEL_GUIDE[3];
+  return m;
+}
+
+
+/* ================= WINNING KEYWORDS ENGINE ================= */
+/* Honest method: candidates are expanded from YOUR niche/audience/promise + any rival text you paste,
+   then scored for buyer-intent + relevance. No tool can see live Amazon search volume without paid data --
+   the app tells you exactly how to verify the finalists in Amazon autosuggest + KDP/Publisher Rocket. */
+const KEYWORD_SEEDS={
+ selfhelp:['habit building','morning routine','self discipline','stress relief','mindfulness for beginners','overcome procrastination','build confidence'],
+ business:['side hustle ideas','passive income guide','small business marketing','investing for beginners','retirement planning','freelancing guide'],
+ health:['back pain relief','weight loss plan','sleep better guide','meal prep for beginners','yoga for beginners','anxiety relief workbook','stretching routine'],
+ romance:['small town romance','billionaire romance','second chance romance','romantic comedy','clean and wholesome romance','enemies to lovers'],
+ thriller:['psychological thriller','detective mystery','crime thriller','domestic suspense','murder mystery novel','fast paced thriller'],
+ scifi:['epic fantasy','space opera','dystopian novel','urban fantasy','science fiction adventure','dragon fantasy'],
+ kids:['picture book ages 3-5','bedtime stories','kids activity book','first words book','colouring book for kids','alphabet book'],
+ cookbook:['air fryer cookbook','easy weeknight dinners','meal prep cookbook','baking cookbook','one pot recipes','healthy recipes cookbook'],
+ spirituality:['crystal healing guide','tarot card meanings','manifestation journal','astrology guide','chakra healing','law of attraction workbook']};
+const KEYWORD_MODIFIERS=['for beginners','step by step','complete guide','workbook','planner and journal','in 30 days','for busy people','for women','for men over 40','large print','with templates','made simple','the practical guide'];
+const KEYWORD_BANNED=['bestseller','free download','guaranteed','#1','kindle unlimited free','amazon best','official guide'];
+function cleanPhrase(s){return String(s||'').toLowerCase().replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();}
+function coreTerms(p){
+  const prof=nicheProfileFor(p);
+  const base=(prof?prof.label.split('/')[0]:'')+' '+(p.niche||'');
+  const core=cleanPhrase(base).split(' ').filter(w=>w.length>3&&['with','your','self','help','personal'].indexOf(w)===-1);
+  return core.slice(0,5);
+}
+function scoreKeywordPhrase(phrase,p){
+  const ph=cleanPhrase(phrase);const w=ph.split(' ').filter(Boolean);
+  let score=50;const reasons=[];
+  const blob=cleanPhrase((p.niche||'')+' '+(p.audience||'')+' '+(p.promise||'')+' '+(p.title||''));
+  const overlap=w.filter(x=>blob.indexOf(x)>-1).length;
+  if(overlap>=2){score+=18;reasons.push('mirrors your niche/audience wording');}
+  else if(overlap===1){score+=9;reasons.push('relevant to your book');}
+  if(w.length>=2&&w.length<=4){score+=12;reasons.push('sweet-spot length (2-4 words)');}
+  if(w.length>6){score-=12;reasons.push('long-tail only -- use as a category/description phrase, not a prime slot');}
+  if(/guide|step by step|workbook|planner|plan|routine|system|templates|in 30 days|for beginners/.test(ph)){score+=12;reasons.push('buyer-intent format word');}
+  if(/near me|nearby|cheap|free|\d{4}\b/.test(ph))score-=8;
+  if(KEYWORD_BANNED.some(b=>ph.indexOf(b)>-1)){score-=60;reasons.push('BANNED/risky wording -- never use in KDP metadata');}
+  return {score:Math.max(0,Math.min(100,Math.round(score))),reasons};
+}
+function expandKeywords(p,extraText,depth){
+  depth=Math.max(1,Math.min(3,+depth||2));
+  const prof=nicheProfileFor(p);const core=coreTerms(p);
+  const nicheShort=cleanPhrase((p.niche||(prof?prof.label.split('/')[0]:'')).replace(/self-help|personal development/gi,'self help')).split(' ').slice(0,3).join(' ')||'self help';
+  const audShort=cleanPhrase(p.audience||'beginners').split(' ').slice(-2).join(' ')||'beginners';
+  const promShort=cleanPhrase(p.promise||'').split(' ').slice(0,4).join(' ');
+  const out=new Map();const add=(phrase,intent)=>{const ph=cleanPhrase(phrase);if(ph.length<4||ph.length>60)return;if(!out.has(ph))out.set(ph,{phrase:ph,intent});};
+  (prof&&KEYWORD_SEEDS[prof.id]||[]).forEach(s=>add(s,'niche buyer search'));
+  if(nicheShort){add(nicheShort,'core niche');KEYWORD_MODIFIERS.slice(0,depth*4).forEach(m=>add(nicheShort+' '+m,'long-tail'));add('best '+nicheShort+' books','comparison search (verify, do not claim best in metadata)');}
+  if(promShort){add(promShort,'outcome search');add(promShort+' for '+audShort,'outcome + audience');add('how to '+promShort,'how-to search');}
+  if(audShort&&core[0]){add(core[0]+' for '+audShort,'audience niche');add(core.slice(0,2).join(' ')+' for '+audShort,'audience niche');}
+  ['guide','workbook','planner','step by step plan','made simple','complete guide'].slice(0,depth*2).forEach(m=>{if(core[0])add(core[0]+' '+m,'format search');});
+  /* diversity expansions so the winning 7 never need to repeat a word */
+  if(promShort){const pw=promShort.split(' ');add(pw.slice(0,2).join(' '),'outcome search');add(pw.slice(-2).join(' '),'outcome search');add(promShort+' book','outcome search');add('books about '+promShort,'topic search');add(promShort+' guide','outcome + format');add(promShort+' for beginners','outcome + beginner');}
+  if(audShort){add('books for '+audShort,'audience search');add(audShort+' bookclub picks','audience search');add('best books for '+audShort,'comparison search (verify demand)');}
+  if(core[1]){add(core[1]+' guide','niche variant');add(core[1]+' for '+audShort,'niche variant + audience');}
+  if(core[0]){add(core[0]+' books','format search');add(core[0]+' novels','format search');add(core[0]+' stories','format search');}
+  /* mine bigrams/trigrams from pasted rival titles & reviews -- the phrases buyers already use */
+  const freq={};
+  wordsOf(extraText).forEach((w,i,arr)=>{if(i+1<arr.length){const bg=arr[i]+' '+arr[i+1];freq[bg]=(freq[bg]||0)+1;}if(i+2<arr.length){const tg=arr[i]+' '+arr[i+1]+' '+arr[i+2];if(tg.length<42)freq[tg]=(freq[tg]||0)+1;}});
+  Object.keys(freq).filter(k=>freq[k]>=1).sort((a,b)=>freq[b]-freq[a]).slice(0,depth*14).forEach(k=>add(k,'rival language mined'));
+  return Array.from(out.values()).map(c=>{const s=scoreKeywordPhrase(c.phrase,p);return {phrase:c.phrase,intent:c.intent,score:s.score,reasons:s.reasons,banned:KEYWORD_BANNED.some(b=>c.phrase.indexOf(b)>-1)};}).sort((a,b)=>b.score-a.score);
+}
+function selectWinningKeywords(candidates,limit){
+  limit=limit||7;const picked=[];const usedPhrases={};const usedTokens={};
+  const sorted=(candidates||[]).filter(c=>!c.banned&&c.phrase.length<=50).slice().sort((a,b)=>b.score-a.score);
+  const thresholds=[0,1,2]; /* pass 1: zero shared words; pass 2: at most 1 shared use; pass 3: at most 2 -- hard cap, no stuffing */
+  for(const maxRepeat of thresholds){
+    for(const c of sorted){
+      if(picked.length>=limit)break;
+      if(usedPhrases[c.phrase])continue;
+      const toks=c.phrase.split(' ').filter(w=>['for','the','and','with','guide'].indexOf(w)===-1);
+      const repeats=toks.reduce((a,w)=>a+(usedTokens[w]||0),0); if(toks.some(w=>(usedTokens[w]||0)>=2))continue;
+      if(picked.length>0&&repeats>maxRepeat)continue;
+      if(maxRepeat===99&&toks.some(w=>w.length>3&&(usedTokens[w]||0)>=1&&picked.some(x=>x.phrase.split(' ').includes(w))&&false))continue;
+      picked.push(c);usedPhrases[c.phrase]=1;toks.forEach(w=>usedTokens[w]=(usedTokens[w]||0)+1);
+    }
+    if(picked.length>=limit)break;
+  }
+  return picked;
+}
+function keywordBlock(p){
+  const list=(p.winningKeywords&&p.winningKeywords.length?p.winningKeywords:(p.keywords||[]));
+  if(!list.length)return '(no winning keywords yet -- run Winning Keywords tab)';
+  return list.map((k,i)=>(i+1)+'. '+k).join('\n');
+}
+/* ================= HUMANISER / ANTI-AI-SLOP ================= */
+const SLOP_TELLS=['delve','tapestry','in today\'s fast-paced world','fast-paced world','unlock the','elevate your','seamless','game-changer','game changer','furthermore','moreover','it is important to note','it\'s important to note','in conclusion','when it comes to','in the realm of','in the world of','navigate the','landscape of','embark on a journey','journey towards','harness the power','power of','unlock','supercharge','revolutionize','transformative journey','words of wisdom','without further ado','little did','in summary, it is','ultimately,','notably,','certainly,','indeed,','additionally,'];
+function analyzeHuman(text){
+  const t=String(text||'');const a=analyzeText(t);const low=t.toLowerCase();
+  const tells=SLOP_TELLS.filter(s=>low.indexOf(s)>-1);
+  const toks=wordsOf(t);const contractions=toks.filter(w=>w.indexOf("'")>-1).length;
+  const contRate=toks.length?contractions/toks.length:0;
+  const sents=sentencesOf(t);const lens=sents.map(s=>wordCount(s));
+  const mean=lens.length?(lens.reduce((x,y)=>x+y,0)/lens.length):0;
+  const variance=lens.length?Math.sqrt(lens.reduce((x,y)=>x+Math.pow(y-mean,2),0)/lens.length):0;
+  const cv=mean?variance/mean:0;
+  const emDashes=(t.match(/\u2014/g)||[]).length;
+  const hasConcrete=/\d|for example|imagine|picture this|i remember|we paid|it cost|last tuesday|my \w+ (said|told|asked)/i.test(t);
+  let score=88;const fixes=[];
+  if(a.words>50&&tells.length){score-=Math.min(35,tells.length*7);fixes.push('AI-tell phrases to kill: '+tells.slice(0,6).join('; ')+(tells.length>6?' (+'+(tells.length-6)+' more)':'')+'. Say it plainly, in a human voice.');}
+  if(a.words>200&&contRate<0.008){score-=10;fixes.push('Almost no contractions ("it is" everywhere). Humans write "it\'s", "don\'t", "you\'ll" -- robotic formality is the loudest AI tell.');}
+  if(sents.length>=6&&cv<0.35){score-=10;fixes.push('Sentence lengths are metronomic (variety '+cv.toFixed(2)+'). Humans alternate short punches with long flowing sentences. Vary them deliberately.');}
+  if(a.words>200&&!hasConcrete){score-=10;fixes.push('No concrete specifics (numbers, named moments, real examples). Ground claims in scenes, costs, times and names.');}
+  if(emDashes>Math.max(3,a.words/250)){score-=6;fixes.push('Em-dash overuse ('+emDashes+'). AI reaches for them constantly; use commas, brackets or full stops instead.');}
+  if(a.duplicateSentences.length){score-=12;fixes.push('Duplicated sentences ('+a.duplicateSentences.length+') -- classic filler. Cut or rewrite each repeat.');}
+  if(a.avgSentence>26){score-=8;fixes.push('Average sentence '+a.avgSentence+' words. Break breathless sentences up; fragments occasionally are fine and very human.');}
+  if(a.words>=200&&!/\b(I|you|we|your|my)\b/.test(t)){score-=6;fixes.push('No direct address. Talk TO the reader ("you") like a person, not at a crowd like a brochure.');}
+  score=Math.max(0,Math.min(100,Math.round(score)));
+  return {score,tells,contractions,contRate:+contRate.toFixed(3),sentenceVariety:+cv.toFixed(2),emDashes,hasConcrete,grade:score>=75?'Sounds human':score>=55?'Mostly human -- de-slop it':'AI slop detected',fixes};
+}
+function antiSlopBlock(p){
+  return 'ANTI-AI-SLOP RULES (non-negotiable, this is what separates publishable books from rejected slop):\n'
+  +'- Voice: write like the specific human in the Continuity Bible talking to one reader. Use contractions naturally (it is -> it is NOT allowed everywhere; mix "it\'s, don\'t, you\'ll, here\'s").\n'
+  +'- Rhythm: deliberately vary sentence length -- short punches, then a long flowing sentence. Occasional fragments are fine.\n'
+  +'- Concrete over abstract: numbers, times, costs, names, places, sensory detail. "For example" scenes beat every generic claim.\n'
+  +'- BANNED tells: delve, tapestry, furthermore, moreover, in today\'s fast-paced world, unlock, elevate, seamless, game-changer, it is important to note, when it comes to, embark on a journey, harness the power, navigate the landscape. Replace with plain, specific words.\n'
+  +'- No em-dash chains (max 1-2 per chapter), no rule-of-three lists on repeat, no "In conclusion" filler, no repeating the same sentence pattern twice in a row.\n'
+  +'- Opinions and friction: a human author notices, admits uncertainty, tells one small true-feeling story. Do not sound like a neutral encyclopedia.\n'
+  +'- Apply every LESSON LEARNED below as a hard rule for this chapter.';
+}
+function humanizePrompt(p,ch){
+  const text=String((ch&&ch.text)||'');
+  return 'You are revising a drafted chapter so it sounds unmistakably human-written by '+((p.author||'the author'))+' -- same facts, same structure, completely human voice.\n\n'
+  +'CONTINUITY BIBLE:\n'+bibleBlock(p)+'\n\nLESSONS LEARNED:\n'+lessonsBlock(p)+'\n\n'+antiSlopBlock(p)+'\n\n'
+  +'CHAPTER: "'+(ch.title||'')+'"\n\nDRAFT TO HUMANISE:\n'+text+'\n\n'
+  +'Rewrite instructions: keep every fact and the chapter purpose; add contractions and direct "you" address; break metronomic sentences; replace every banned tell with plain words; swap abstract claims for one concrete example each; cut any repeated sentence. Output ONLY the rewritten chapter text.';
+}
+
+
+/* ================= CROSS-DEVICE SYNC (via your Tailscale server) ================= */
+/* When opened over http(s) from the Mac server, projects sync to data/projects.json on that Mac,
+   so phone/tablet/other Macs see the same books. API keys/settings NEVER sync -- they stay per-device. */
+function mergeProjects(local,remote){
+  const byId={};
+  (Array.isArray(local)?local:[]).forEach(p=>{if(p&&p.id)byId[p.id]=p;});
+  (Array.isArray(remote)?remote:[]).forEach(p=>{if(p&&p.id){const cur=byId[p.id];if(!cur||(p.updatedAt||0)>=(cur.updatedAt||0))byId[p.id]=p;}});
+  return Object.values(byId).sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));
+}
+let _syncTimer=null;
+function syncToServer(projects){
+  if(typeof location==='undefined'||!/^https?:$/.test(location.protocol))return;
+  clearTimeout(_syncTimer);
+  _syncTimer=setTimeout(()=>{
+    try{fetch('/api/state',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({projects})}).catch(()=>{});}catch(e){}
+  },600);
+}
+async function loadFromServer(fetchImpl){
+  if(typeof location!=='undefined'&&!/^https?:$/.test(location.protocol))return null;
+  if(typeof fetchImpl!=='function'&&typeof fetch==='undefined')return null;
+  const f=fetchImpl||fetch;
+  const res=await f('/api/state');
+  if(!res.ok)throw new Error('sync server returned '+res.status);
+  const data=await res.json();
+  return Array.isArray(data.projects)?data.projects:null;
+}
+
+/* ---------- storage ---------- */
+const storage={
+ KEY:{settings:'kdpbook.settings',projects:'kdpbook.projects'},
+ _read(k,fb){try{const raw=localStorage.getItem(k);return raw?(JSON.parse(raw)??fb):fb;}catch(e){return fb;}},
+ _write(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){return false;}},
+ settings(){return Object.assign({},DEFAULT_SETTINGS,this._read(this.KEY.settings,{}));},
+ saveSettings(s){return this._write(this.KEY.settings,Object.assign({},DEFAULT_SETTINGS,s));},
+ projects(){const r=this._read(this.KEY.projects,[]);return Array.isArray(r)?r:[];},
+ saveProjects(list){const ok=this._write(this.KEY.projects,list);syncToServer(list);return ok;},
+ upsert(p){p.updatedAt=Date.now();const list=this.projects();const i=list.findIndex(x=>x.id===p.id);if(i>-1)list[i]=p;else list.unshift(p);this.saveProjects(list);return p;},
+ remove(id){this.saveProjects(this.projects().filter(x=>x.id!==id));}
+};
+function newProject(){return {id:'p_'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),title:'',subtitle:'',author:'',series:'',audience:'',promise:'',niche:'',bookType:'nonfiction',description:'',keywords:[],categories:[],chapters:generateOutline('nonfiction',''),lessons:[],continuityBible:'Voice: warm, direct, practical. Assume beginners. Define every jargon term on first use. No hype, no unverified stats.',aiDisclosure:false,disclaimerAck:false,copyrightPage:false,coverDone:false,proofDone:false,nicheProfileId:'',winningKeywords:[],keywordSeedText:'',cover:{genre:'nonfiction',palette:'',tagline:'',usesAIImage:true},trimSize:'6x9',paper:'white',pageCount:0,fontName:'Georgia',fontSize:11,lineSpacing:1.3,fontEmbedded:false,imagesDPI:300,createdAt:new Date().toISOString(),updatedAt:Date.now()};}
+function validateImport(data,currentSettings){
+  if(!Array.isArray(data))throw new Error('Import file must contain an array of projects.');
+  const clean=data.filter(x=>x&&typeof x==='object'&&typeof x.title==='string').map(x=>Object.assign(newProject(),x,{chapters:Array.isArray(x.chapters)?x.chapters.filter(c=>c&&typeof c.title==='string'):[]}));
+  const merged=Object.assign({},currentSettings); // never wipe a live API key from an import
+  return {projects:clean,settings:merged};
+}
+function projectCard(p){const k=kdpCheck(p);return '<article class="card"><h3>'+esc(p.title||'Untitled')+'</h3><p class="small">'+esc(p.niche||'no niche set')+' · '+((p.chapters||[]).length)+' chapters · '+k.stats.words+' words · readiness '+k.readiness+'/100</p><p class="hint">'+esc(k.verdict)+'</p><div class="btns"><button class="btn small" data-action="open" data-id="'+p.id+'">Open in Studio</button><button class="btn small ghost" data-action="del-project" data-id="'+p.id+'">Delete</button></div></article>';}
+function issueCard(i){return '<div class="issue '+i.level+'">'+(i.level==='pass'?'✅':i.level==='blocker'?'⛔':'⚠')+' '+esc(i.msg)+'</div>';}
+const FPS={version:'1.0.0',esc,wordsOf,wordCount,sentencesOf,syllables,analyzeText,scoreNiche,scoreHook,kdpCheck,generateHooks,generateOutline,PROVIDERS,ROLE_PRESETS,DEFAULT_SETTINGS,resolveModel,callAI,parseLooseJson,chapterPrompt,researchPrompt,manuscriptMarkdown,metadataPack,storage,newProject,validateImport,projectCard,issueCard,HEALTH_WORDS,FINANCE_WORDS,TRIM_SIZES,trimById,gutterForPages,spineWidthInches,coverDimensions,interiorSpec,checkInterior,WORKFLOW_STEPS,workflowProgress,buildDescription,buildBenefitBullets,buildSubtitleVariants,buildAdHeadlines,launchEmailTemplate,compliantReviewRequest,HELP_TIPS,AFFILIATE,NICHE_PROFILES,nicheProfileFor,lengthAdvice,analyzeEnjoyment,COVER_GENRES,coverLayout,hexLuminance,contrastRatio,coverCheck,coverImagePrompt,MODEL_GUIDE,recommendModel,KEYWORD_SEEDS,KEYWORD_MODIFIERS,KEYWORD_BANNED,cleanPhrase,coreTerms,scoreKeywordPhrase,expandKeywords,selectWinningKeywords,keywordBlock,SLOP_TELLS,analyzeHuman,antiSlopBlock,humanizePrompt,mergeProjects,syncToServer,loadFromServer};
+if(typeof window!=='undefined')window.FPS=FPS;
+/* ================= UI ================= */
+const TABS=[['concept','🎯 Concept & Hook'],['write','✍️ Outline & Write'],['cover','🎨 Cover Studio'],['keywords','🔑 Winning Keywords'],['copy','✒️ Copy Lab'],['quality','🔎 Quality & Specs'],['publish','🚀 Publish Pack'],['models','🤖 Models & Lessons'],['help','💡 Help & Tips'],['legal','⚖️ Legal'],['library','📚 Library']];
+let ui={tab:'concept',project:null};
+function banner(kind,text){const s=document.getElementById('banner-slot');if(s)s.innerHTML='<div class="banner '+kind+'">'+esc(text)+'</div>';}
+function ensureProject(){if(!ui.project){const list=storage.projects();ui.project=list[0]?JSON.parse(JSON.stringify(list[0])):newProject();}return ui.project;}
+function persist(){if(ui.project)storage.upsert(ui.project);}
+function field(id,label,val,ph,type){return '<label for="'+id+'">'+label+'</label><input id="'+id+'" type="'+(type||'text')+'" value="'+esc(val||'')+'" placeholder="'+esc(ph||'')+'">';}
+function renderTabs(){const t=document.getElementById('tabs');if(!t)return;t.innerHTML=TABS.map(x=>'<button role="tab" aria-selected="'+(ui.tab===x[0])+'" data-action="tab" data-tab="'+x[0]+'" class="'+(ui.tab===x[0]?'active':'')+'">'+x[1]+'</button>').join('');document.querySelectorAll('.mode').forEach(el=>{el.setAttribute('role','tabpanel');el.setAttribute('aria-label',el.id.replace('tab-',''));});document.querySelectorAll('.mode').forEach(el=>el.classList.toggle('active',el.id==='tab-'+ui.tab));}
+function readProjectForm(){
+  const p=ensureProject();const g=id=>{const el=document.getElementById(id);return el?el.value.trim():p[id]||'';};
+  ['title','subtitle','author','series','audience','promise','niche','description','continuityBible'].forEach(k=>{p[k]=g('f-'+k);});
+  const bt=document.getElementById('f-bookType');if(bt)p.bookType=bt.value;
+  const np=document.getElementById('f-nicheProfileId');if(np)p.nicheProfileId=np.value;
+  const kw=document.getElementById('f-keywords');if(kw)p.keywords=kw.value.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,7);
+  const cat=document.getElementById('f-categories');if(cat)p.categories=cat.value.split('\n').map(s=>s.trim()).filter(Boolean);
+  ['aiDisclosure','disclaimerAck','copyrightPage','coverDone','proofDone'].forEach(k=>{const el=document.getElementById('f-'+k);if(el)p[k]=el.checked;});
+  const num=id=>{const el=document.getElementById(id);return el?+el.value||0:0;};
+  const sel=id=>{const el=document.getElementById(id);return el?el.value:undefined;};
+  if(sel('f-trimSize')!==undefined)p.trimSize=sel('f-trimSize');
+  if(sel('f-paper')!==undefined)p.paper=sel('f-paper');
+  if(sel('f-fontName')!==undefined)p.fontName=sel('f-fontName');
+  p.pageCount=num('f-pageCount')||p.pageCount||0; p.fontSize=num('f-fontSize')||p.fontSize||11; p.lineSpacing=num('f-lineSpacing')||p.lineSpacing||1.3; p.imagesDPI=num('f-imagesDPI')||p.imagesDPI||300;
+  const fe=document.getElementById('f-fontEmbedded'); if(fe)p.fontEmbedded=fe.checked;
+  p._scores={demand:num('s-demand'),competition:num('s-competition'),monetize:num('s-monetize'),evergreen:num('s-evergreen'),passion:num('s-passion'),difficulty:num('s-difficulty')};
+  return p;
+}
+function tip(key){return '<div class="tip" role="note"><b>💡 Help point:</b> '+esc(HELP_TIPS[key]||'')+'</div>';}
+function stepperHtml(p){const w=workflowProgress(p);return '<div class="card" aria-label="Publishing progress"><h2 style="font-size:1.05rem">Your path to published — '+w.doneCount+'/'+w.total+' steps</h2><div class="progressbar" role="progressbar" aria-valuenow="'+w.pct+'" aria-valuemin="0" aria-valuemax="100" aria-label="Publishing progress"><div style="width:'+w.pct+'%"></div></div><div class="stepper">'+w.steps.map((s,i)=>'<div class="step '+(s.done?'done':(w.next&&w.next.id===s.id)?'now':'')+'"><span class="n" aria-hidden="true">'+(s.done?'✅':(i+1))+'</span>'+esc(s.label)+'</div>').join('')+'</div>'+(w.next?'<p class="hint">Next step: <b>'+esc(w.next.label)+'</b></p>':'<p class="hint">🎉 All steps done — publish, then start the next book in the series.</p>')+'</div>';}
+function renderConcept(){
+  const p=ensureProject();const el=document.getElementById('tab-concept');if(!el)return;const s=p._scores||{demand:60,competition:50,monetize:60,evergreen:60,passion:60,difficulty:40};
+  const slider=(id,label,v)=>'<label for="'+id+'">'+label+' <span class="small">('+v+')</span></label><input type="range" aria-label="'+esc(label)+'" id="'+id+'" min="0" max="100" value="'+v+'">';
+  el.innerHTML=stepperHtml(p)+tip('concept')+'<div class="card"><h2>1 · The book idea</h2><p class="hint">Books that earn week after week share three things: a proven niche, a promise a buyer can repeat in one breath, and packaging (title/cover/description) better than the rivals it sits next to. Fill this in first — every later step uses it.</p>'
+  +'<div class="row"><div>'+field('f-title','Working title',p.title,'e.g. Stop Struggling With Back Pain')+'</div><div>'+field('f-subtitle','Subtitle (outcome + who it is for)',p.subtitle,'e.g. A Step-by-Step Plan for Desk Workers Over 40')+'</div></div>'
+  +'<div class="row"><div>'+field('f-audience','Who exactly is it for?',p.audience,'e.g. busy beginners over 40')+'</div><div>'+field('f-promise','The one outcome they buy',p.promise,'e.g. pain-free mornings in 30 days')+'</div></div>'
+  +'<div class="row"><div>'+field('f-niche','Niche / shelf it belongs on',p.niche,'e.g. self-help · chronic pain management')+'</div><div><label>Book type</label><select id="f-bookType"><option value="nonfiction"'+(p.bookType!=='fiction'?' selected':'')+'>Nonfiction</option><option value="fiction"'+(p.bookType==='fiction'?' selected':'')+'>Fiction</option></select></div></div>'
+  +'<label for="f-description">Book description (draft — refine in Publish Pack)</label><textarea id="f-description" placeholder="Open with their pain in their words. Then: what this book does, who it is for, what they get (chapters/plan/bonuses), why you are credible, and a final call to action. No “#1 bestseller”, no keyword stuffing.">'+esc(p.description||'')+'</textarea>'
+  +'<label for="f-keywords">KDP keywords — one phrase per line, max 7, no word repeated across phrases</label><textarea id="f-keywords" placeholder="chronic back pain relief&#10;stretches for desk workers&#10;…">'+esc((p.keywords||[]).join('\n'))+'</textarea>'
+  +'<label for="f-categories">Categories (one per line, most specific first — you will pick up to 3 in KDP, then request more via KDP support once live)</label><textarea id="f-categories">'+esc((p.categories||[]).join('\n'))+'</textarea>'
+  +'<div class="btns"><button class="btn" data-action="score-hook">Score my hook</button><button class="btn alt" data-action="gen-hooks">Generate hook ideas (no key needed)</button><button class="btn ghost" data-action="save">💾 Save project</button></div><div id="hook-out"></div></div>'
+  +'<div class="card"><h2>2 · Is this niche worth your months?</h2><p class="hint">Be honest. Before writing, open the top 10 rivals in your niche: note their review counts/BSR, price, and the complaints in their 3-star reviews. Those complaints are your gaps.</p><div class="row"><div>'+slider('s-demand','Reader demand (searches, rival sales)',s.demand)+slider('s-monetize','Willingness to pay for this topic',s.monetize)+slider('s-evergreen','Ever-greeness (won’t date fast)',s.evergreen)+'</div><div>'+slider('s-competition','Competition intensity (100 = brutal)',s.competition)+slider('s-passion','Your genuine interest/knowledge edge',s.passion)+slider('s-difficulty','Production difficulty: research, length, visuals (100 = hard)',s.difficulty)+'</div></div>'
+  +'<div class="btns"><button class="btn" data-action="score-niche">Score this niche</button></div><div id="niche-out"></div></div>'
+  +'<div class="card"><h2>2b · Your niche profile -- what KDP buyers in THIS shelf expect</h2><p class="hint">The niche decides length, chapters, trim, cover and price band. Pick the shelf your book truly belongs to (or type matching words in the niche field above and we auto-match).</p><label for="f-nicheProfileId">Niche profile</label><select id="f-nicheProfileId"><option value="">Auto-match from my niche/title</option>'+NICHE_PROFILES.map(pr=>'<option value="'+pr.id+'"'+(p.nicheProfileId===pr.id?' selected':'')+'>'+esc(pr.label)+'</option>').join('')+'</select><div id="niche-profile-out"></div><div class="btns"><button class="btn" data-action="show-profile">Show what this niche expects</button></div></div>'
+  +'<div class="card"><h2>3 · Rival teardown with AI (optional, needs a key)</h2><p class="hint">Paste what you found on the top rivals (titles, promises, 3-star complaints) into the Continuity Bible on the Models tab, then run this. It returns rival gaps, 7 clean keywords and category ideas as JSON you can copy.</p><div class="btns"><button class="btn alt" data-action="ai-research">Run rival teardown</button></div><div id="research-out"></div></div>';
+}
+function renderWrite(){
+  const p=ensureProject();const el=document.getElementById('tab-write');if(!el)return;
+  const stats=analyzeText((p.chapters||[]).map(c=>c.text||'').join('\n'));
+  let h=stepperHtml(p)+tip('write')+'<div class="card"><h2>Outline & chapters — write one chapter at a time</h2><p class="hint">Chapter-by-chapter is how quality stays high: each prompt carries your Continuity Bible + Lessons Learned + a running summary, so the AI writes <i>your</i> book, not a generic one. Total so far: <b>'+stats.words+' words</b> (~'+stats.readingMinutes+' min read) · readability '+stats.flesch+'/100.</p>';
+  h+='<div class="btns"><button class="btn ghost" data-action="regen-outline">Regenerate starter outline</button><button class="btn ghost" data-action="add-chapter">+ Add chapter</button></div>';
+  (p.chapters||[]).forEach((c,i)=>{
+    h+='<details '+(i===0?'open':'')+'><summary>'+(i+1)+'. '+esc(c.title)+' <span class="chip">'+wordCount(c.text)+' words</span> <span class="chip">'+esc(c.status||'planned')+'</span></summary>'
+    +'<label>Chapter title</label><input id="ch-title-'+i+'" value="'+esc(c.title)+'">'
+    +'<label>Purpose (one line)</label><input id="ch-purpose-'+i+'" value="'+esc(c.purpose||'')+'" placeholder="What must this chapter accomplish?">'
+    +'<label>Hook idea (opening)</label><input id="ch-hook-'+i+'" value="'+esc(c.hookIdea||'')+'" placeholder="Scene, stat-to-verify, painful moment, bold claim…">'
+    +'<label>Chapter text (edit freely — this is your manuscript)</label><textarea class="tall" id="ch-text-'+i+'" placeholder="Write here, paste AI output here, or generate below…">'+esc(c.text||'')+'</textarea>'
+    +'<div class="btns"><button class="btn small" data-action="ai-chapter" data-i="'+i+'">🤖 Draft this chapter with AI</button><button class="btn small alt" data-action="analyze-chapter" data-i="'+i+'">Analyse style</button><button class="btn small" data-action="humanize-chapter" data-i="'+i+'">🧑 Humanise (kill AI slop)</button><button class="btn small ghost" data-action="del-chapter" data-i="'+i+'">Delete chapter</button></div>'
+    +'<div id="ch-out-'+i+'"></div></details>';
+  });
+  h+='</div>';el.innerHTML=h;
+}
+function renderQuality(){
+  const p=ensureProject();const el=document.getElementById('tab-quality');if(!el)return;const k=kdpCheck(p);const a=k.stats;
+  const bar='<div class="progressbar"><div style="width:'+k.readiness+'%"></div></div>';
+  let h='<div class="card"><h2>Quality + KDP pre-flight</h2><p class="hint">Readiness <b>'+k.readiness+'/100</b> — '+esc(k.verdict)+'</p>'+bar
+  +'<div class="kgrid" style="margin:12px 0"><div class="kbox"><b>Words</b><br>'+a.words+'</div><div class="kbox"><b>Reading time</b><br>'+a.readingMinutes+' min</div><div class="kbox"><b>Readability</b><br>'+a.flesch+'/100 (60–70 = friendly nonfiction)</div><div class="kbox"><b>Avg sentence</b><br>'+a.avgSentence+' words</div></div>'
+  +'<h3>Issues & passes</h3>'+k.issues.map(issueCard).join('')
+  +'<h3>The rules that actually get books rejected (know these cold)</h3>'
+  +'<details open><summary>AI disclosure — mandatory</summary><p class="hint">Amazon requires you to disclose <b>AI-generated</b> content (text, images, translations — including covers/interior art) in KDP when publishing or republishing. <b>AI-assisted</b> work (ideation, editing, refinement of your own writing) does not require disclosure. If the model wrote the prose, disclose. Honesty here protects the whole catalogue.</p></details>'
+  +'<details><summary>Metadata rules</summary><p class="hint">Title + subtitle ≤200 characters each. Max 7 keyword slots, no keyword stuffing, no misleading claims, no “bestseller/#1/free” promos in title/subtitle, no trademarked series names you don’t own, categories must be accurate. Description ≤4,000 characters, limited HTML only.</p></details>'
+  +'<details><summary>Content & quality policies</summary><p class="hint">No misleading, incomplete or duplicate content; no automatically-generated books created just to inflate a catalogue (KDP caps new titles at 3/day and terminates accounts for manipulation). Health/finance claims need disclaimers and must not promise cures/income. Erotic/violent content has its own labelling rules — check the live policy.</p></details>'
+  +'<details><summary>Physical specs</summary><p class="hint">Cover: ≥2560×1600px, 300 DPI, RGB JPEG/TIFF, correct spine for trim size/page count/paper. Interior: margins ≥0.25″ (more gutter past 100pp), fonts embedded, page numbers off the first pages, no blank pages at the end.</p></details>'
+  +'<div class="btns"><button class="btn" data-action="save">💾 Save & re-check</button></div></div>';
+  h+=renderSpecSection(p);
+  el.innerHTML=h;
+}
+function renderPublish(){
+  const p=ensureProject();const el=document.getElementById('tab-publish');if(!el)return;
+  const chk=(id,label,v)=>'<label style="font-weight:normal"><input type="checkbox" id="'+id+'" style="width:auto" '+(v?'checked':'')+'> '+label+'</label>';
+  el.innerHTML='<div class="card"><h2>Publish pack</h2><p class="hint">Tick what is genuinely done, then export. The pack assembles your manuscript and a copy-paste KDP metadata sheet with the latest pre-flight results.</p>'
+  +'<div class="row"><div>'+field('f-author','Author name (as on KDP account)',p.author,'')+'</div><div>'+field('f-series','Series name (or blank)',p.series,'')+'</div></div>'
+  +chk('f-aiDisclosure','<b>AI-generated content will be disclosed in KDP</b> (text/images generated by AI — required by Amazon; tick only when true)',p.aiDisclosure)
+  +chk('f-disclaimerAck','Disclaimer page included / health & finance claims qualified',p.disclaimerAck)
+  +chk('f-copyrightPage','Copyright page done (©, author, ISBN if any, AI statement, disclaimer if needed)',p.copyrightPage)
+  +chk('f-coverDone','Cover finished to spec (300 DPI, correct spine, no misleading art/marks)',p.coverDone)
+  +chk('f-proofDone','Physical proof ordered, checked and approved',p.proofDone)+tip('publish')
+  +'<div class="btns"><button class="btn alt" data-action="export-md">⬇ Manuscript (.md)</button><button class="btn alt" data-action="export-meta">⬇ Metadata pack (.txt)</button><button class="btn alt" data-action="export-spec">⬇ Interior/cover spec (.txt)</button><button class="btn ghost" data-action="export-json">⬇ Backup project (.json)</button><label class="btn ghost" style="display:inline-block">⬆ Import backup<input type="file" id="import-file" accept=".json" style="display:none"></label></div>'
+  +'<h3>Metadata pack preview</h3><pre>'+esc(metadataPack(p))+'</pre></div>';
+}
+function renderModels(){
+  const el=document.getElementById('tab-models');if(!el)return;const s=storage.settings();const p=ensureProject();
+  const roleCards=Object.keys(ROLE_PRESETS).map(r=>'<div class="kbox"><b>'+esc(ROLE_PRESETS[r].label)+'</b><br><span class="small">Best: '+esc(ROLE_PRESETS[r].rec)+'</span><br><span class="hint">'+esc(ROLE_PRESETS[r].why)+'</span></div>').join('');
+  el.innerHTML='<div class="card"><h2>Which AI should write your book? (the honest answer)</h2><p class="hint">No single model wins everything — the pros <b>chain</b> models by job:</p><div class="kgrid">'+roleCards+'</div>'
+  +'<h3 style="margin-top:14px">Right model for each job (specific, not generic)</h3><table><tr><th>Job</th><th>Use this model</th><th>Temp</th><th>Why</th></tr>'+MODEL_GUIDE.map(g=>'<tr><td><b>'+esc(g.task)+'</b></td><td>'+esc(g.model)+'</td><td>'+g.temp+'</td><td>'+esc(g.why)+'</td></tr>').join('')+'</table><p class="hint">In Settings below: cheap volume drafting = DeepSeek Chat; best prose = Claude Sonnet via OpenRouter; research/argument = GPT-5 or Gemini 2.5 Pro. Temperature matters: draft fiction warmer (0.8), edit/QA colder (0.2).</p>'
+  +'<p class="hint" style="margin-top:10px"><b>Recommended stack:</b> one OpenRouter key gives you all of them and works straight from this page (browser-safe). Claude Sonnet drafts the prose (most human voice), GPT-5/Gemini Pro does research/teardowns and hard editing, DeepSeek drafts cheaply or QA-checks. DeepSeek/OpenAI direct keys also work here. Anthropic’s own API blocks direct browser calls, which is why OpenRouter is the practical route for Claude in a local app. Whatever writes it, <b>you</b> are the publisher: verify every claim, keep your voice, disclose AI-generated content in KDP.</p></div>'
+  +'<div class="card"><h2>Connection</h2><div id="key-banner"></div>'
+  +'<label>Provider</label><select id="s-provider">'+Object.keys(PROVIDERS).map(k=>'<option value="'+k+'"'+(s.provider===k?' selected':'')+'>'+esc(PROVIDERS[k].label)+'</option>').join('')+'</select>'
+  +'<label>Model (blank = provider default; or type/pick any model ID)</label><input id="s-model" list="s-models" value="'+esc(s.model||'')+'" placeholder="'+esc(PROVIDERS[s.provider||'openrouter'].defModel)+'"><datalist id="s-models">'+PROVIDERS[s.provider||'openrouter'].models.map(m=>'<option value="'+esc(m)+'">').join('')+'</datalist>'
+  +'<label>API key (stored only in this browser)</label><input id="s-apiKey" type="password" value="'+esc(s.apiKey||'')+'" placeholder="sk-… / OpenRouter key">'
+  +'<label>Temperature ('+s.temperature+')</label><input type="range" id="s-temp" min="0" max="1" step="0.1" value="'+s.temperature+'">'
+  +'<div class="btns"><button class="btn" data-action="save-settings">Save connection</button></div></div>'
+  +'<div class="card"><h2>The app learns from what you write</h2><p class="hint">After each chapter, note what worked, what sounded like “AI slop”, what readers/editors flagged. These lessons are injected into <b>every</b> future chapter prompt — so quality compounds instead of resetting.</p>'
+  +'<label>Lessons learned (one per line)</label><textarea id="f-lessons" placeholder="e.g. Short paragraphs sell better in this niche&#10;e.g. Cut sports metaphors — audience hates them">'+esc((p.lessons||[]).join('\n'))+'</textarea>'
+  +'<label>Continuity Bible — voice, terms, facts/characters that must never drift</label><textarea id="f-continuityBible">'+esc(p.continuityBible||'')+'</textarea>'
+  +'<div class="btns"><button class="btn ghost" data-action="save">💾 Save lessons & bible</button></div></div>';
+  const kb=document.getElementById('key-banner');if(kb&&!s.apiKey)kb.innerHTML='<div class="banner info">No key yet — everything except AI drafting/teardown still works (hook ideas, outlines, scoring, KDP checker, exports). Add a key when you want model drafting.</div>';
+}
+function renderLibrary(){
+  const el=document.getElementById('tab-library');if(!el)return;const list=storage.projects();
+  el.innerHTML='<div class="card"><h2>Your books</h2><p class="hint">Saved only in this browser. Export backups from the Publish Pack tab before clearing browser data.</p><div class="btns"><button class="btn" data-action="new-project">+ New book</button></div></div>'
+  +(list.length?list.map(projectCard).join(''):'<div class="card"><p class="empty">No saved books yet — start in Concept & Hook.</p></div>');
+}
+function renderSpecSection(p){
+  const s=interiorSpec(p);const cov=coverDimensions(p.trimSize,p.pageCount,p.paper);
+  const trimOpts=TRIM_SIZES.map(x=>'<option value="'+x.id+'"'+(trimById(p.trimSize).id===x.id?' selected':'')+'>'+esc(x.label)+' — '+esc(x.use)+'</option>').join('');
+  let h='<div class="card"><h2>📐 Interior & cover spec — trim, fonts, margins, images, barcode</h2>'+tip('spec')
+  +'<div class="row"><div><label for="f-trimSize">Trim size (page size)</label><select id="f-trimSize">'+trimOpts+'</select></div>'
+  +'<div><label for="f-paper">Paper</label><select id="f-paper"><option value="white"'+(p.paper!=='cream'?' selected':'')+'>White — colour/art/workbooks</option><option value="cream"'+(p.paper==='cream'?' selected':'')+'>Cream — text-only fiction/nonfiction</option></select></div></div>'
+  +'<div class="row"><div>'+field('f-pageCount','Page count (from your proof PDF)',p.pageCount,'e.g. 214','number')+'</div>'
+  +'<div><label for="f-fontName">Body font</label><select id="f-fontName">'+['Georgia','Garamond','Times New Roman','EB Garamond','Arial'].map(f=>'<option'+(p.fontName===f?' selected':'')+'>'+f+'</option>').join('')+'</select></div></div>'
+  +'<div class="row"><div>'+field('f-fontSize','Body font size (pt)',p.fontSize,'11','number')+'</div><div>'+field('f-lineSpacing','Line spacing',p.lineSpacing,'1.3','number')+'</div></div>'
+  +field('f-imagesDPI','Interior image resolution (DPI at final size)',p.imagesDPI,'300','number')
+  +'<label style="font-weight:normal"><input type="checkbox" id="f-fontEmbedded" style="width:auto" '+(p.fontEmbedded?'checked':'')+'> All fonts embedded in the PDF</label>'
+  +'<div class="specbox" style="margin-top:12px"><h3>Your live spec — '+esc(s.trim.label)+'</h3>'
+  +'<p>Gutter (inside margin): <b>'+s.gutterInches+'" </b>· Top/bottom/outside: <b>0.25"</b> min · Live text area: <b>'+s.liveAreaInches.width+'" × '+s.liveAreaInches.height+'"</b> · Bleed (only if art touches edge): <b>0.125"</b></p>'
+  +'<p>Spine width: <b>'+cov.spineInches+'" </b>· Full cover (with bleed): <b>'+cov.fullWidthInches+'" × '+cov.fullHeightInches+'"</b> = <b>'+cov.fullWidthPx+' × '+cov.fullHeightPx+' px @300dpi</b></p>'
+  +'<h3>Cover layout — keep the barcode zone empty</h3><div class="coverdiagram" role="img" aria-label="Cover diagram: back cover on the left with barcode area bottom right, spine in the middle, front cover on the right"><div class="back">BACK COVER<br><span class="small">blurb · reviews · author</span><div class="barcode">BARCODE<br>2" × 1.2"<br>KEEP CLEAR</div></div><div class="spine">TITLE · AUTHOR</div><div class="front">FRONT COVER<br>title + promise</div></div>'
+  +'<p class="small">'+esc(cov.barcode.position)+'</p>'
+  +'<h3>Recommended fonts</h3><table><tr><th>Font</th><th>Best for</th><th>Size</th></tr>'+s.fonts.map(f=>'<tr><td>'+esc(f.name)+'</td><td>'+esc(f.use)+'</td><td>'+esc(f.size)+'</td></tr>').join('')+'</table>'
+  +'<h3>Placement rules</h3><ul style="margin-left:18px">'+s.rules.map(r=>'<li>'+esc(r)+'</li>').join('')+'</ul></div></div>';
+  return h;
+}
+
+let uiCover={img:null,imgName:''};
+function coverSettingsFromForm(p){
+  p.cover=p.cover||{genre:'nonfiction',tagline:'',usesAIImage:true};
+  const g=document.getElementById('cov-genre');if(g)p.cover.genre=g.value;
+  const t=document.getElementById('cov-tagline');if(t)p.cover.tagline=t.value.trim();
+  const ai=document.getElementById('cov-ai');if(ai)p.cover.usesAIImage=ai.checked;
+  return p.cover;
+}
+function wrapLines(ctx,text,x,y,maxW,lh,maxLines){const words=String(text||'').split(/\s+/);let line='',lines=[];words.forEach(w=>{const test=line?line+' '+w:w;if(ctx.measureText(test).width>maxW&&line){lines.push(line);line=w;}else line=test;});if(line)lines.push(line);return lines.slice(0,maxLines||6).forEach((l,i)=>ctx.fillText(l,x,y+i*lh));}
+function drawCoverArt(ctx,W,H,p,cover,img){
+  const lay=coverLayout(p);const cov=lay.cover;const sx=W/cov.fullWidthInches;
+  const g=COVER_GENRES[cover.genre]||COVER_GENRES.nonfiction;
+  const IN=v=>v*sx;
+  if(img){const frontW=cov.trim.w;const scale=Math.max((frontW*sx)/img.width,(cov.trim.h*sx)/img.height);const dw=img.width*scale,dh=img.height*scale;const fx=lay.front.x*sx;ctx.save();ctx.beginPath();ctx.rect(fx,0,frontW*sx,H);ctx.clip();ctx.drawImage(img,fx+(frontW*sx-dw)/2,(H-dh)/2,dw,dh);ctx.restore();}
+  else{const grad=ctx.createLinearGradient(lay.front.x*sx,0,W,H);grad.addColorStop(0,g.bg);grad.addColorStop(1,g.accent);ctx.fillStyle=grad;ctx.fillRect(lay.front.x*sx,0,W-lay.front.x*sx,H);
+    ctx.fillStyle=g.accent;ctx.beginPath();ctx.arc(W-IN(1.2),IN(1.6),IN(1.5),0,7);ctx.fill();}
+  ctx.fillStyle=g.bg;ctx.fillRect(0,0,lay.front.x*sx,H);
+  ctx.fillStyle=g.accent;ctx.fillRect(lay.spine.x*sx,0,lay.spine.w*sx,H);
+  ctx.fillStyle='#ffffff';ctx.font='bold '+Math.max(9,IN(0.14))+'px Georgia,serif';ctx.textAlign='center';
+  if(cov.spineInches>=0.25){ctx.save();ctx.translate(lay.spine.x*sx+lay.spine.w*sx/2,H-IN(0.6));ctx.rotate(-Math.PI/2);ctx.fillText(((p.title||'')+'  ·  '+(p.author||'')).slice(0,60),0,0);ctx.restore();}
+  ctx.fillStyle=g.fg;ctx.textAlign='left';
+  const fx=lay.front.x*sx+IN(0.45);
+  ctx.font='bold '+Math.min(IN(0.62),Math.max(IN(0.3),IN(4.2/Math.max(8,String(p.title||'Book').length))))+'px Georgia,serif';
+  wrapLines(ctx,p.title||'Your Title',fx,IN(1.5),cov.trim.w*sx-IN(0.9),IN(0.72),4);
+  ctx.font=IN(0.26)+'px Georgia,serif';ctx.fillStyle=g.accent;
+  wrapLines(ctx,p.subtitle||'',fx,IN(3.4),cov.trim.w*sx-IN(0.9),IN(0.36),3);
+  if(cover.tagline){ctx.fillStyle=g.fg;ctx.font='italic '+IN(0.24)+'px Georgia,serif';wrapLines(ctx,cover.tagline,fx,IN(4.6),cov.trim.w*sx-IN(0.9),IN(0.33),2);}
+  ctx.font='bold '+IN(0.3)+'px Georgia,serif';ctx.fillStyle=g.fg;ctx.fillText(p.author||'AUTHOR NAME',fx,H-IN(0.8));
+  ctx.fillStyle=g.fg;ctx.font='bold '+IN(0.34)+'px Georgia,serif';wrapLines(ctx,p.title||'',IN(0.45),IN(1.2),cov.trim.w*sx-IN(0.9),IN(0.45),3);
+  ctx.font=IN(0.2)+'px Georgia,serif';wrapLines(ctx,(p.description||'Your back-cover blurb goes here. Open with the reader pain, promise the outcome, end with a call to action.').slice(0,420),IN(0.45),IN(2.2),cov.trim.w*sx-IN(0.9),IN(0.3),14);
+  ctx.strokeStyle='#111111';ctx.lineWidth=Math.max(1,IN(0.02));ctx.strokeRect(lay.barcode.x*sx,lay.barcode.y*sx,lay.barcode.w*sx,lay.barcode.h*sx);
+  ctx.fillStyle='#ffffff';ctx.fillRect(lay.barcode.x*sx,lay.barcode.y*sx,lay.barcode.w*sx,lay.barcode.h*sx);
+  ctx.fillStyle='#111111';ctx.font='bold '+IN(0.16)+'px monospace';ctx.textAlign='center';
+  ctx.fillText('ISBN BARCODE',lay.barcode.x*sx+lay.barcode.w*sx/2,lay.barcode.y*sx+lay.barcode.h*sx/2-IN(0.05));
+  ctx.font=IN(0.13)+'px monospace';ctx.fillText('$00.00  9 7812345 67890',lay.barcode.x*sx+lay.barcode.w*sx/2,lay.barcode.y*sx+lay.barcode.h*sx/2+IN(0.18));
+  ctx.textAlign='left';
+}
+function renderCoverStudio(){
+  const p=ensureProject();p.cover=p.cover||{genre:'nonfiction',tagline:'',usesAIImage:true};
+  const el=document.getElementById('tab-cover');if(!el)return;
+  const cov=coverDimensions(p.trimSize,p.pageCount,p.paper);const chk=coverCheck(p,p.cover);
+  const genreOpts=Object.keys(COVER_GENRES).map(k=>'<option value="'+k+'"'+(p.cover.genre===k?' selected':'')+'>'+esc(COVER_GENRES[k].label)+'</option>').join('');
+  el.innerHTML=stepperHtml(p)+tip('spec')
+  +'<div class="card"><h2>🎨 Cover Studio -- designed to KDP spec, every time</h2><p class="hint">KDP prints your cover exactly as the file you upload: <b>JPG/TIFF, RGB, 300 DPI, minimum 2560x1600px, with 0.125" bleed</b>, spine sized to your page count/paper, and an empty barcode zone. This studio calculates all of it from your trim + page count, draws the cover at full print size, and checks it before you download. Honest note: only Amazon grants final approval -- but a file inside every published spec removes the fixable reasons for rejection.</p>'
+  +'<div class="row"><div><label for="cov-genre">Cover genre template</label><select id="cov-genre">'+genreOpts+'</select></div>'
+  +'<div>'+field('cov-tagline','Tagline / cover promise line',p.cover.tagline,'e.g. The 30-day plan that finally works')+'</div></div>'
+  +'<label style="font-weight:normal"><input type="checkbox" id="cov-ai" style="width:auto" '+(p.cover.usesAIImage?'checked':'')+'> Cover art includes AI-generated imagery (must be disclosed in KDP)</label>'
+  +'<label for="cov-upload">Optional: upload your own cover art (front image; text is added crisply on top -- never bake text into AI images)</label><input type="file" id="cov-upload" accept="image/*">'
+  +'<div class="btns"><button class="btn" data-action="cover-redraw">Redraw preview</button><button class="btn alt" data-action="cover-prompt">Copy AI image prompt for this genre</button><button class="btn alt" data-action="cover-download">⬇ Download print-ready cover PNG ('+cov.fullWidthPx+'x'+cov.fullHeightPx+'px)</button></div>'
+  +'<h3>Live cover proof (full wrap: back | spine | front)</h3>'
+  +'<canvas id="cover-canvas" width="1400" height="900" style="width:100%;border:2px solid #222;border-radius:8px" role="img" aria-label="Live preview of your book cover wrap including back cover, spine and front cover"></canvas>'
+  +'<div id="cover-prompt-out"></div>'
+  +'<h3>Thumbnail test -- this is the size buyers actually see</h3><p class="hint">If the title is unreadable here, it will not sell on the Amazon search page. Shorten the cover title or enlarge type.</p><div id="cover-thumbs" style="display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap"></div>'
+  +'<h3>KDP cover acceptance check</h3><p class="hint">'+esc(chk.verdict)+'</p>'+chk.issues.map(issueCard).join('')
+  +'<div class="tip"><b>What KDP expects, specifically:</b> title + author on the front matching metadata; no promotional bursts ("#1 Bestseller"); no Amazon/Kindle marks; spine text only at 0.25" spine or wider; barcode zone empty; art extending into bleed; fonts embedded or outlined by your renderer (this PNG export rasterises text, so nothing can go missing).</div></div>';
+  drawCoverPreview(p);
+  document.getElementById('cov-upload').addEventListener('change',e=>{
+    const f=e.target.files&&e.target.files[0];if(!f)return;
+    const url=URL.createObjectURL(f);const img=new Image();
+    img.onload=()=>{uiCover.img=img;uiCover.imgName=f.name;drawCoverPreview(ensureProject());banner('ok','Art loaded: '+f.name+' -- stroke safe margins respected in preview.');};
+    img.src=url;
+  });
+}
+function drawCoverPreview(p){
+  const cv=document.getElementById('cover-canvas');if(!cv)return;
+  const cov=coverDimensions(p.trimSize,p.pageCount,p.paper);
+  cv.width=1400;cv.height=Math.round(1400*cov.fullHeightInches/cov.fullWidthInches);
+  const ctx=cv.getContext('2d');ctx.clearRect(0,0,cv.width,cv.height);
+  drawCoverArt(ctx,cv.width,cv.height,p,coverSettingsFromForm(p),uiCover.img);
+  const thumbs=document.getElementById('cover-thumbs');
+  if(thumbs){thumbs.innerHTML=[260,140,80].map(w=>'<figure style="text-align:center"><img alt="Cover thumbnail at '+w+' pixels wide" src="'+cv.toDataURL('image/png')+'" style="width:'+w+'px;border:1px solid #999"><figcaption class="small">'+w+'px</figcaption></figure>').join('');}
+}
+
+
+function renderKeywords(){
+  const p=ensureProject();const el=document.getElementById('tab-keywords');if(!el)return;
+  const prof=nicheProfileFor(p);
+  el.innerHTML=stepperHtml(p)
+  +'<div class="tip" role="note"><b>🔑 How this works:</b> the engine expands buyer-intent phrases from your niche, audience and promise, mines any rival titles/reviews you paste, scores every candidate, then picks the best 7 that satisfy KDP (no banned words, no repeated keywords = no stuffing rejection). Applied keywords flow into your KDP metadata, sales description, AND every chapter prompt.</div>'
+  +'<div class="card"><h2>Winning Keywords -- deep dive</h2>'
+  +(prof?'<p class="hint">Niche profile matched: <b>'+esc(prof.label)+'</b>. Buyers here search for: '+esc(prof.sellsBecause)+'</p>':'<p class="hint">Tip: set your niche in Concept & Hook first so the engine targets the right shelf.</p>')
+  +'<label for="kw-extra">Paste rival titles / back-cover text / 3-star review phrases (mined for buyer language)</label><textarea id="kw-extra" placeholder="Paste Amazon rival titles and review snippets here...">'+esc(p.keywordSeedText||'')+'</textarea>'
+  +'<label for="kw-depth">Dive depth</label><select id="kw-depth"><option value="1">Quick scan</option><option value="2" selected>Deep dive (recommended)</option><option value="3">Maximum excavation</option></select>'
+  +'<div class="btns"><button class="btn" data-action="gen-keywords">🔎 Excavate winning keywords</button></div><div id="kw-out"></div></div>'
+  +'<div class="card"><h2>Verify before you trust (60 seconds, keeps you honest)</h2><p class="hint">No free tool sees live Amazon volume. For each winning phrase: (1) type it in Amazon search -- if strong rivals with 500+ reviews appear, buyers use it; (2) check KDP reports / Publisher Rocket / Helium10 if you subscribe; (3) keep phrases even at low volume if they are exact-match to your niche -- exact beats broad. The app marks banned phrases automatically; the marketplace confirms demand.</p></div>'
+  +'<div class="card"><h2>Current winning 7 in this book</h2>'+((p.winningKeywords||[]).length?p.winningKeywords.map((k,i)=>'<span class="chip">'+(i+1)+'. '+esc(k)+'</span>').join(''):'<p class="hint">None applied yet -- generate and apply above. They will also be written into KDP metadata in Publish Pack.</p>')+'</div>';
+}
+
+function renderCopy(){
+  const p=ensureProject();const el=document.getElementById('tab-copy');if(!el)return;
+  const toneSel='<label for="c-tone">Description formula</label><select id="c-tone"><option value="pain-agitate-solve">Pain → Agitate → Solve (proven for nonfiction)</option><option value="aida">AIDA (Attention, Interest, Desire, Action)</option><option value="story">Story-led</option></select>';
+  el.innerHTML=stepperHtml(p)+tip('copy')+'<div class="card"><h2>✒️ Copy Lab — write the words that sell the book</h2><p class="hint">These generators use YOUR title, audience and promise. Edit the output in your voice — raw generator text is a draft, not a finished sales page.</p>'
+  +toneSel+'<div class="btns"><button class="btn" data-action="gen-copy">Generate description + bullets + subtitles</button></div><div id="copy-out"></div></div>'
+  +'<div class="card"><h2>Launch & review copy (compliant)</h2><div class="btns"><button class="btn alt" data-action="gen-launch">Launch email template</button><button class="btn alt" data-action="gen-reviewreq">Honest review request</button></div><div id="launch-out"></div>'
+  +'<div class="warnbox"><b>Review rules:</b> never offer gifts/discounts for reviews, never ask only for 5-star reviews, and never review your own book from a related account — Amazon bans this and it can close your KDP account.</div></div>';
+}
+function renderHelp(){
+  const el=document.getElementById('tab-help');if(!el)return;
+  const q=(t,b)=>'<details><summary>'+esc(t)+'</summary><p class="hint" style="margin-top:6px">'+b+'</p></details>';
+  el.innerHTML='<div class="card"><h2>💡 Help, tips & accessibility</h2>'
+  +'<h3>♿ Accessibility in this app (ADA / WCAG-minded)</h3><p class="hint">Skip-to-content link, labelled controls, visible focus outlines, tab/keyboard navigation, ARIA live announcements for results, reduced-motion support, and text-size controls (top of page and below). Your <b>book</b> should be accessible too: 10–12pt+ fonts, left-aligned or gently justified text, alt text for images in the ebook edition, and a sans-serif large-print edition can open a loyal audience.</p>'
+  +'<div class="btns"><button class="btn" data-action="a11y-size" data-size="normal">Normal text</button><button class="btn alt" data-action="a11y-size" data-size="large">Larger text</button><button class="btn alt" data-action="a11y-size" data-size="xlarge">Largest text</button></div>'
+  +'<h3 style="margin-top:16px">The 10-step path (every step, in order)</h3><ol style="margin-left:20px">'+WORKFLOW_STEPS.map(s=>'<li><b>'+esc(s.label)+'</b> — '+esc(HELP_TIPS[s.id==='spec'?'specs':s.id==='copy'?'copy':s.id==='launch'?'publish':s.id==='hook'?'concept':s.id]||'')+'</li>').join('')+'</ol>'
+  +'<h3 style="margin-top:16px">Quick answers</h3>'
+  +q('Do I need a trim size before writing?','No — draft first, then set trim in Quality & Specs. But decide before layout: trim drives margins, gutter, spine and cover size. 6"×9" is the safe nonfiction default; 5"×8" for fiction.')
+  +q('Where does the barcode go?','KDP places an ISBN barcode on the back cover, bottom-right (~2"×1.2"). Keep that zone blank in your cover file. If you supply your own ISBN, KDP still prints the barcode there.')
+  +q('What font and size should I use?','Georgia 11pt at 1.3 spacing is the bulletproof default. Fiction: Garamond 11–12pt. Workbooks/children: a clear sans-serif at 11pt+. Always embed fonts in the PDF.')
+  +q('How many pages / words is enough?','Enough to fully deliver the promise — thin books get refunds and 1-star reviews. Most successful nonfiction sits at 150–250 printed pages (roughly 30k–60k words).')
+  +q('Must I disclose AI use to Amazon?','Yes if content is AI-generated (prose, images, translations including covers): tick the AI disclosure in KDP. AI-assisted (editing/refining your own text) does not require disclosure. When in doubt, disclose.')
+  +q('How do authors earn week after week?','Series in one niche + also-boughts + a backlist that keeps selling. One book is a lottery ticket; five linked books in a proven niche are an asset. Publish, learn from reviews, write the next.')
+  +q('How do I learn KDP properly?','KDP publishing is currently promoted through OLSP training/webinars. The OLSP MegaLink below is an affiliate link (we may earn commission) — training support is genuinely useful if you want guided help, and buying through it also supports this free tool.')
+  +'<div class="aff"><b>Learn with OLSP:</b> <a href="'+AFFILIATE.olsp+'" target="_blank" rel="sponsored noopener">OLSP MegaLink — KDP training & webinar access</a> <span class="small">(affiliate link; see Legal tab)</span></div></div>';
+}
+function renderLegal(){
+  const el=document.getElementById('tab-legal');if(!el)return;
+  el.innerHTML='<div class="card"><h2>⚖️ Terms, Privacy, Affiliate & Accessibility</h2>'
+  +'<p class="small">Owner: '+AFFILIATE.owner+' · Contact: <a href="mailto:'+AFFILIATE.contact+'">'+AFFILIATE.contact+'</a> · Governing law: '+AFFILIATE.governing+' · Postal address: '+esc(AFFILIATE.address)+'</p>'
+  +'<h3>Terms & Conditions</h3><p class="hint">This tool (“KDP Book Studio”) is provided for education and manuscript preparation. <b>Use is at your own risk.</b> The checker is a pre-flight aid only: it cannot guarantee that Amazon KDP will approve any book, that metadata will rank, or that any book will sell or earn income. Amazon KDP policies (kdp.amazon.com/help) are the controlling rules and change over time — always verify the current live policy before publishing. You are solely responsible for the accuracy, legality, rights and originality of everything you publish, including disclosing AI-generated content to Amazon as required. No professional legal, tax, medical or financial advice is provided.</p>'
+  +'<h3>Earnings disclaimer</h3><p class="hint">Any income discussed in relation to KDP, OLSP or this tool is illustrative only. Earnings depend entirely on effort, niche, quality, reviews and Amazon marketplace. Nothing here promises or guarantees income. The references to KDP being promoted through OLSP webinars/training are factual context, not an earnings claim.</p>'
+  +'<h3>Affiliate disclosure</h3><div class="aff">This site contains affiliate links. The <a href="'+AFFILIATE.olsp+'" target="_blank" rel="sponsored noopener">OLSP MegaLink</a> is an affiliate link: if you purchase through it we may earn a commission at no additional cost to you. Where Amazon links appear they use Associates tag <b>'+AFFILIATE.amazonTag+'</b> and Amazon may pay a commission. We only recommend products we believe are relevant; commissions never change the price you pay, and honest disclosure is required by law (FTC / ASA) — which is why this notice appears here, in the footer, and beside links.</div>'
+  +'<h3>Privacy</h3><p class="hint">This app runs entirely in your browser. Your manuscripts and projects are stored in your browser localStorage, AND -- only when you open the app via your own Tailscale server URL -- synced to a projects file on your Mac so your other devices see the same books. Your API key and settings are NEVER synced: they stay only in the browser of the device you entered them on. Nothing is sent to us, there is no account, no tracking cookie set by this tool, and no analytics. Sync traffic goes only between your devices over your private Tailscale tailnet. API calls go directly from your browser to the provider you choose (OpenRouter/OpenAI/DeepSeek) under their privacy policies. Clearing your browser data deletes your projects — export backups from the Publish Pack tab.</p>'
+  +'<h3>Accessibility statement (ADA / WCAG 2.1 AA aim)</h3><p class="hint">We aim to make this tool usable by everyone: semantic landmarks, skip link, labelled form controls, keyboard-operable tabs and accordions, visible focus, sufficient colour contrast, ARIA live regions for dynamic results, reduced-motion respect, and adjustable text size. Some content (e.g. AI-generated drafts) depends on third-party models. If you hit an accessibility barrier, contact '+AFFILIATE.contact+' and we will work to fix it.</p>'
+  +'<h3>Intellectual property</h3><p class="hint">You own what you write here. Amazon, KDP and OLSP names/marks belong to their owners; mention here is nominative/descriptive only. Do not publish infringing, misleading or automatically mass-generated duplicate content — KDP may terminate accounts for such behaviour.</p>'
+  +'<div class="aff">Ready to learn KDP with guided training? <a href="'+AFFILIATE.olsp+'" target="_blank" rel="sponsored noopener">OLSP MegaLink (affiliate link)</a> — includes the webinar/training currently promoting KDP publishing.</div></div>';
+}
+function renderAll(){renderTabs();renderConcept();renderWrite();renderCopy();renderCoverStudio();renderKeywords();renderQuality();renderPublish();renderModels();renderHelp();renderLegal();renderLibrary();}
+function syncChapter(i){const p=ensureProject();const c=p.chapters[i];if(!c)return;const t=id=>{const e=document.getElementById(id);return e?e.value:c.t||'';};c.title=t('ch-title-'+i);c.purpose=t('ch-purpose-'+i);c.hookIdea=t('ch-hook-'+i);const tx=document.getElementById('ch-text-'+i);if(tx)c.text=tx.value;return c;}
+async function withBusy(btn,fn){const old=btn?btn.textContent:'';if(btn){btn.disabled=true;btn.textContent='Working…';}try{await fn();}catch(e){banner('error',(e&&e.message)||String(e));}finally{if(btn){btn.disabled=false;btn.textContent=old;}}}
+function download(name,text,type){const blob=new Blob([text],{type:type||'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500);}
+async function handleAction(btn){
+  const act=btn.dataset.action;const p=ensureProject();
+  if(act==='tab'){ui.tab=btn.dataset.tab;renderAll();return;}
+  if(act==='save'){readProjectForm();const ls=document.getElementById('f-lessons');if(ls)p.lessons=ls.value.split('\n').map(s=>s.trim()).filter(Boolean);persist();storage.upsert(p);banner('ok','Saved.');if(ui.tab==='quality'||ui.tab==='publish'||ui.tab==='library')renderAll();return;}
+  if(act==='score-hook'){readProjectForm();const r=scoreHook(p.title,p.subtitle,p.audience);const o=document.getElementById('hook-out');if(o)o.innerHTML='<div class="banner '+(r.score>=55?'ok':'info')+'"><b>Hook score '+r.score+'/100 — '+esc(r.grade)+'</b>'+(r.notes.length?'<br>'+r.notes.map(esc).join('<br>'):'<br>Clean, specific, benefit-led. Make sure the cover says the same thing.')+'</div>';persist();return;}
+  if(act==='gen-hooks'){readProjectForm();const hooks=generateHooks(p.audience,p.promise);const o=document.getElementById('hook-out');if(o)o.innerHTML='<h3>Hook ideas — click one to use it as the title</h3>'+hooks.map((h,i)=>'<div class="issue pass"><b>'+esc(h.formula)+':</b> '+esc(h.title)+' <button class="btn small ghost" data-action="use-hook" data-title="'+esc(h.title)+'">Use</button></div>').join('')+(hooks.length?'':'');return;}
+  if(act==='use-hook'){p.title=btn.dataset.title;persist();renderAll();banner('ok','Title set. Now score it and write a subtitle that names the outcome.');return;}
+  if(act==='show-profile'){readProjectForm();const prof=nicheProfileFor(p);const la=lengthAdvice(p);const o=document.getElementById('niche-profile-out');if(o)o.innerHTML=prof?'<div class="specbox" style="margin-top:10px"><h3>'+esc(prof.label)+'</h3><p><b>What sells here:</b> '+esc(prof.sellsBecause)+'</p><p><b>Expected length:</b> '+Math.round(prof.idealWords[0]/1000)+'k-'+Math.round(prof.idealWords[1]/1000)+'k words · '+esc(prof.idealPages)+' · <b>'+prof.minChapters+'+ chapters</b> · Trim '+esc(prof.trim)+' · '+esc(prof.paper)+' paper · '+esc(prof.font)+'</p><p><b>Structure that works:</b> '+esc(prof.structure)+'</p><p><b>Cover:</b> '+esc(prof.coverStyle)+'</p><p><b>Price reality:</b> '+esc(prof.priceNote)+'</p><p><b>Watch out:</b> '+esc(prof.pitfalls)+'</p></div>'+(la.issues.length?la.issues.map(issueCard).join(''):'<div class="issue pass">Your current length/chapter count fits this niche profile.</div>'):'<div class="banner info">No profile matched yet -- type niche words like "romance", "cookbook" or "thriller" above, or pick from the list.</div>';persist();return;}
+  if(act==='score-niche'){readProjectForm();const r=scoreNiche(p._scores||{});const o=document.getElementById('niche-out');if(o)o.innerHTML='<div class="banner '+(r.score>=55?'ok':'info')+'"><span class="score">'+r.score+'/100</span> '+esc(r.verdict)+(r.flags.length?'<br>'+r.flags.map(esc).join('<br>'):'')+'</div>';persist();return;}
+  if(act==='ai-research'){readProjectForm();await withBusy(btn,async()=>{const out=await callAI([{role:'user',content:researchPrompt(p)}],storage.settings());const parsed=parseLooseJson(out);const o=document.getElementById('research-out');if(o)o.innerHTML=parsed?'<pre>'+esc(JSON.stringify(parsed,null,2))+'</pre><div class="btns"><button class="btn small" data-action="apply-research" data-kw="'+esc((parsed.keywords||[]).join(' | '))+'" data-cat="'+esc((parsed.categories||[]).join(' | '))+'">Apply keywords & categories</button></div>':'<pre>'+esc(out)+'</pre>';banner('ok','Teardown done — verify rivals yourself before trusting it.');});return;}
+  if(act==='apply-research'){const kw=(btn.dataset.kw||'').split(' | ').filter(Boolean);const cat=(btn.dataset.cat||'').split(' | ').filter(Boolean);if(kw.length)p.keywords=kw.slice(0,7);if(cat.length)p.categories=cat.slice(0,3);persist();renderAll();banner('ok','Applied. De-duplicate keywords and check lengths in the Quality tab.');return;}
+  if(act==='regen-outline'){if(confirm('Replace the outline? Chapter text is kept only if titles match — safer to export first.')){p.chapters=generateOutline(p.bookType,p.niche);persist();renderWrite();}return;}
+  if(act==='add-chapter'){p.chapters.push({title:'New chapter',purpose:'',hookIdea:'',status:'planned',text:''});persist();renderWrite();return;}
+  if(act==='del-chapter'){const i=+btn.dataset.i;if(confirm('Delete chapter '+(i+1)+'?')){p.chapters.splice(i,1);persist();renderWrite();}return;}
+  if(act==='analyze-chapter'){const i=+btn.dataset.i;const c=syncChapter(i);const a=analyzeText(c.text);const o=document.getElementById('ch-out-'+i);if(o)o.innerHTML='<div class="banner info">'+a.words+' words · readability '+a.flesch+'/100 · avg sentence '+a.avgSentence+' words'+(a.cliches.length?'<br>AI-tells: '+esc(a.cliches.join(', ')):'')+(a.duplicateSentences.length?'<br>Duplicates: '+a.duplicateSentences.length:'')+'<br>Top words: '+esc(a.topWords.map(w=>w.word+'×'+w.count).join(', '))+'</div>';const en=analyzeEnjoyment(c,p.bookType);const hu=analyzeHuman(c.text);if(o)o.innerHTML+='<div class="banner '+(hu.score>=55?'ok':'info')+'"><b>Human voice: '+hu.score+'/100 -- '+esc(hu.grade)+'</b> (contractions '+hu.contractions+', sentence variety '+hu.sentenceVariety+')'+(hu.fixes.length?'<br>'+hu.fixes.map(esc).join('<br>'):'<br>Clean -- no slop tells detected.')+'</div>';if(o)o.innerHTML+='<div class="banner '+(en.score>=62?'ok':'info')+'"><b>Enjoyment score '+en.score+'/100 -- '+esc(en.grade)+'</b>'+(en.fixes.length?'<br>'+en.fixes.map(esc).join('<br>'):'<br>Hook, examples and ending all pull the reader on.')+'</div>';persist();return;}
+  if(act==='ai-chapter'){const i=+btn.dataset.i;await withBusy(btn,async()=>{const c=syncChapter(i);const prev=(p.chapters||[]).slice(0,i).map((x,j)=>'Chapter '+(j+1)+' "'+x.title+'": '+String(x.text||'').slice(0,400)).join('\n');const out=await callAI([{role:'user',content:chapterPrompt(p,c,prev)}],storage.settings());c.text=out;c.status='draft';persist();renderWrite();banner('ok','Draft written into chapter '+(i+1)+'. Edit it in your voice, then record a lesson on the Models tab.');});return;}
+  if(act==='export-md'){readProjectForm();download((p.title||'book').replace(/[^\w-]+/g,'-').toLowerCase()+'-manuscript.md',manuscriptMarkdown(p),'text/markdown');return;}
+  if(act==='export-meta'){readProjectForm();download('kdp-metadata-pack.txt',metadataPack(p));return;}
+  if(act==='export-json'){readProjectForm();download('kdp-book-backup.json',JSON.stringify([p],null,2),'application/json');return;}
+  if(act==='export-spec'){readProjectForm();const s=interiorSpec(p);const c=coverDimensions(p.trimSize,p.pageCount,p.paper);download('interior-cover-spec.txt','INTERIOR SPEC\n'+JSON.stringify(s,null,2)+'\n\nCOVER\nFull cover: '+c.fullWidthInches+'" x '+c.fullHeightInches+'" ('+c.fullWidthPx+' x '+c.fullHeightPx+'px @300dpi)\nSpine: '+c.spineInches+'"\nBarcode zone: '+c.barcode.position);return;}
+  if(act==='a11y-size'){document.body.classList.remove('large-text','xlarge-text');if(btn.dataset.size==='large')document.body.classList.add('large-text');if(btn.dataset.size==='xlarge')document.body.classList.add('xlarge-text');banner('ok','Text size updated.');return;}
+  if(act==='goto-legal'){ui.tab='legal';renderAll();window.scrollTo(0,0);return;}
+  if(act==='cover-redraw'){coverSettingsFromForm(p);persist();renderCoverStudio();return;}
+  if(act==='cover-prompt'){coverSettingsFromForm(p);const o=document.getElementById('cover-prompt-out');const pr=coverImagePrompt(p,p.cover);if(o)o.innerHTML='<pre>'+esc(pr)+'</pre>';if(navigator.clipboard)navigator.clipboard.writeText(pr).catch(()=>{});banner('ok','Prompt generated (and copied where the browser allows). Paste it into your image tool, generate TEXT-FREE art, upload it above, then download the print PNG.');return;}
+  if(act==='cover-download'){await withBusy(btn,async()=>{coverSettingsFromForm(p);const cov=coverDimensions(p.trimSize,p.pageCount,p.paper);const cv=document.createElement('canvas');cv.width=cov.fullWidthPx;cv.height=cov.fullHeightPx;const ctx=cv.getContext('2d');drawCoverArt(ctx,cv.width,cv.height,p,p.cover,uiCover.img);cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=((p.title||'book').replace(/[^\w-]+/g,'-').toLowerCase())+'-KDP-cover-'+cov.fullWidthPx+'x'+cov.fullHeightPx+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),800);banner('ok','Print-ready cover downloaded at '+cov.fullWidthPx+'x'+cov.fullHeightPx+'px (300 DPI with bleed). Upload as JPG/TIFF to KDP; keep the barcode zone empty.');},'image/png');});return;}
+  if(act==='gen-keywords'){readProjectForm();const ex=(document.getElementById('kw-extra')||{}).value||'';p.keywordSeedText=ex;const depth=(document.getElementById('kw-depth')||{}).value||2;const cands=expandKeywords(p,ex,depth);const win=selectWinningKeywords(cands,7);const o=document.getElementById('kw-out');
+    const row=c=>'<tr><td><b>'+esc(c.phrase)+'</b><br><span class="small">'+esc(c.intent)+(c.banned?' · <span style="color:#b3261e">BANNED -- excluded</span>':'')+'</span></td><td>'+c.score+'/100</td><td class="small">'+esc(c.reasons.join('; '))+'</td></tr>';
+    if(o)o.innerHTML='<h3>🏆 Your winning 7 (auto-picked: highest score, KDP-clean, no stuffing)</h3>'+win.map((c,i)=>'<div class="issue pass"><b>'+(i+1)+'. '+esc(c.phrase)+'</b> <span class="small">'+c.score+'/100 -- '+esc(c.intent)+'</span></div>').join('')
+    +'<div class="btns"><button class="btn" data-action="apply-keywords" data-phrases="'+esc(win.map(c=>c.phrase).join(' | '))+'">Apply to book (metadata + prompts + description)</button></div>'
+    +'<h3>All excavated candidates ('+cands.length+') -- ranked</h3><table><tr><th>Phrase</th><th>Score</th><th>Why</th></tr>'+cands.slice(0,40).map(row).join('')+'</table>';
+    persist();return;}
+  if(act==='apply-keywords'){const list=(btn.dataset.phrases||'').split(' | ').filter(Boolean);p.winningKeywords=list;p.keywords=list.slice(0,7);persist();banner('ok','Winning 7 applied everywhere: KDP keywords, sales description, and every chapter prompt now weave these phrases naturally (never stuffed).');renderAll();return;}
+  if(act==='humanize-chapter'){const i=+btn.dataset.i;await withBusy(btn,async()=>{const c=syncChapter(i);if(!String(c.text||'').trim())throw new Error('Write or draft the chapter first, then humanise it.');const out=await callAI([{role:'user',content:humanizePrompt(p,c)}],storage.settings());c.text=out;const h=analyzeHuman(out);persist();renderWrite();banner(h.score>=55?'ok':'info','Humanised draft written. Human voice now '+h.score+'/100 -- edit in your own words before publishing; detection tools are unreliable, real readers are not.');});return;}
+  if(act==='gen-copy'){readProjectForm();const tone=(document.getElementById('c-tone')||{}).value||'pain-agitate-solve';const o=document.getElementById('copy-out');if(o)o.innerHTML='<h3>Sales description (edit into your voice)</h3><pre>'+esc(buildDescription(p,tone))+'</pre><h3>Benefit bullets for the description / A+ Content</h3>'+buildBenefitBullets(p).map(b=>'<div class="issue pass">✓ '+esc(b)+'</div>').join('')+'<h3>Subtitle variants — click to use</h3>'+buildSubtitleVariants(p).map(s2=>'<div class="issue pass">'+esc(s2)+' <button class="btn small ghost" data-action="use-sub" data-sub="'+esc(s2)+'">Use as subtitle</button></div>').join('')+'<h3>Amazon Ad headline ideas (no hype claims)</h3>'+buildAdHeadlines(p).map(h2=>'<span class="chip">'+esc(h2)+'</span>').join('');persist();return;}
+  if(act==='use-sub'){p.subtitle=btn.dataset.sub;persist();banner('ok','Subtitle set — score it in Concept & Hook.');return;}
+  if(act==='gen-launch'){readProjectForm();const o=document.getElementById('launch-out');if(o)o.innerHTML='<pre>'+esc(launchEmailTemplate(p))+'</pre>';return;}
+  if(act==='gen-reviewreq'){readProjectForm();const o=document.getElementById('launch-out');if(o)o.innerHTML='<pre>'+esc(compliantReviewRequest(p))+'</pre>';return;}
+  if(act==='save-settings'){const s={provider:document.getElementById('s-provider').value,model:document.getElementById('s-model').value.trim(),apiKey:document.getElementById('s-apiKey').value.trim(),temperature:+document.getElementById('s-temp').value};storage.saveSettings(s);banner('ok','Connection saved (this browser only).');renderModels();return;}
+  if(act==='new-project'){ui.project=newProject();storage.upsert(ui.project);ui.tab='concept';renderAll();return;}
+  if(act==='open'){const f=storage.projects().find(x=>x.id===btn.dataset.id);if(f){ui.project=JSON.parse(JSON.stringify(f));ui.tab='concept';renderAll();}return;}
+  if(act==='del-project'){if(confirm('Delete this book permanently? Export a backup first if unsure.')){storage.remove(btn.dataset.id);if(ui.project&&ui.project.id===btn.dataset.id)ui.project=null;renderLibrary();}return;}
+}
+function init(){
+  const root=document.getElementById('app-root');if(!root)return;
+  ensureProject();
+  if(typeof location!=='undefined'&&/^https?:$/.test(location.protocol)){
+    loadFromServer().then(remote=>{
+      if(remote&&remote.length){
+        const merged=mergeProjects(storage.projects(),remote);
+        storage._write(storage.KEY.projects,merged);
+        if(!ui.project||!merged.some(x=>x.id===ui.project.id))ui.project=JSON.parse(JSON.stringify(merged[0]));
+      }
+      renderAll();
+    }).catch(()=>renderAll());
+  }
+  renderAll();
+  document.addEventListener('click',e=>{const b=e.target.closest?e.target.closest('[data-action]'):null;if(b)handleAction(b);});
+  document.addEventListener('change',e=>{
+    if(e.target&&e.target.id==='import-file'&&e.target.files&&e.target.files[0]){
+      const file=e.target.files[0];const rd=new FileReader();
+      rd.onload=()=>{try{const data=JSON.parse(String(rd.result));const clean=validateImport(data,storage.settings());const cur=storage.projects();cur.forEach(x=>{if(!clean.projects.some(y=>y.id===x.id))clean.projects.push(x);});storage.saveProjects(clean.projects);banner('ok','Imported '+clean.projects.length+' project(s). Your saved API key was preserved.');renderAll();}catch(err){banner('error','Import failed: '+(err.message||err));}};
+      rd.readAsText(file);
+    }
+    if(e.target&&e.target.id==='s-provider'){renderModels();}
+  });
+}
+if(typeof document!=='undefined'&&typeof document.getElementById==='function'&&document.getElementById('app-root')){init();}
+})();
+</script>
+</body>
+</html>
