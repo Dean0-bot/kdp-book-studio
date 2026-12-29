@@ -363,3 +363,72 @@ test('mobile: responsive CSS present (scrollable tabs, 16px inputs, touch target
   assert.ok(html.includes('min-height:44px'));
   assert.ok(html.includes('/api/state')); // sync endpoint wired
 });
+
+test('manuscriptMarkdown includes front/back matter and auto contents', () => {
+  const { FPS } = loadApp();
+  const p = FPS.newProject(); p.title = 'My Book';
+  p.frontMatter = { copyright: '© 2026 Test Author', dedication: 'For readers', contentsNote: 'Page numbers to follow.' };
+  p.backMatter = { aboutAuthor: 'About text', workbookTeaser: 'Workbook soon', reviewAsk: 'Honest review please' };
+  p.chapters = [{ title: 'Alpha', text: 'Hello.' }, { title: 'Beta', text: 'World.' }];
+  const md = FPS.manuscriptMarkdown(p);
+  assert.ok(md.includes('## Copyright Page'));
+  assert.ok(md.includes('## Contents'));
+  assert.ok(md.includes('1. Alpha') && md.includes('2. Beta'));
+  assert.ok(md.indexOf('## Copyright Page') < md.indexOf('## 1. Alpha'));
+  assert.ok(md.includes('## About the Author'));
+  assert.ok(md.includes('## Continue the Journey'));
+  assert.ok(md.includes('## A Small Request'));
+});
+
+test('reflowText rebuilds paragraphs from a collapsed one-line chapter', () => {
+  const { FPS } = loadApp();
+  const collapsed = '# Chapter 7: Fuel Without the Crash You woke at 6 a.m. sharp. The alarm was loud. You made eggs. Toast followed. Coffee came next. Then the crash arrived. Sugar spiked fast. Energy fell by ten. You reached for more coffee. It did not help much. Protein helps more. Slow carbs hold longer. Fruit adds colour. Breakfast matters daily. Protein helps more. Slow carbs hold longer. Fruit adds colour. Breakfast matters daily. Protein helps more. Slow carbs hold longer. ';
+  const out = FPS.reflowText(collapsed);
+  const paras = out.split('\n\n').filter(x => x.trim());
+  assert.ok(paras.length >= 3, out.slice(0,200));
+  assert.ok(paras[0].startsWith('# Fuel'));
+  assert.ok(out.includes('6 a.m. sharp'));
+  // untouched when structure is fine
+  const fine = '# T\n\nPara one is here. And more text follows it now.\n\nPara two is here. And even more follows.';
+  assert.equal(FPS.reflowText(fine), fine);
+});
+
+test('insertIllustration embeds chapter image once, after first paragraph', () => {
+  const { FPS } = loadApp();
+  const ch = { title: 'C', text: '# C\n\nFirst para text here.\n\nSecond para text here.' };
+  FPS.insertIllustration(ch, 0);
+  assert.ok(ch.text.includes('illustrations/ch01-alarm-clock.png'));
+  const once = ch.text;
+  FPS.insertIllustration(ch, 0);
+  assert.equal(ch.text, once);
+  assert.equal(FPS.CHAPTER_ILLUSTRATIONS.length, 14);
+});
+
+test('paginateProject estimates pages and chapter start pages', () => {
+  const { FPS } = loadApp();
+  const p = FPS.newProject(); p.trimSize = '6x9'; p.fontSize = 11; p.lineSpacing = 1.3;
+  p.chapters = [
+    { title: 'A', text: 'word '.repeat(4500) },
+    { title: 'B', text: 'word '.repeat(900) }
+  ];
+  const pag = FPS.paginateProject(p);
+  assert.ok(pag.wordsPerPage >= 300 && pag.wordsPerPage <= 600, String(pag.wordsPerPage));
+  assert.equal(pag.chapters[0].startPage, 5);
+  assert.ok(pag.chapters[1].startPage > pag.chapters[0].startPage);
+  assert.ok(pag.totalPages >= pag.chapters[1].startPage);
+  const book = FPS.bookPages(p);
+  assert.equal(book.pages[0].kind, 'cover');
+  assert.ok(book.pages.some(x => x.kind === 'contents'));
+  assert.ok(book.pages.filter(x => x.kind === 'chapter').length >= 2);
+  assert.ok(book.pages.every((x,i) => x.kind==='cover' || x.absPage));
+});
+
+test('illustrationPrompt carries consistent style and no-text rule', () => {
+  const { FPS } = loadApp();
+  const p = FPS.newProject(); p.title = 'T';
+  const pr = FPS.illustrationPrompt(p, { title: 'Fuel' }, 6);
+  assert.ok(pr.includes('No text'));
+  assert.ok(pr.includes('300 DPI'));
+  assert.ok(pr.includes('Chapter 7'));
+  assert.ok(pr.includes('breakfast') || pr.includes('plate'));
+});

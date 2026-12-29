@@ -68,6 +68,20 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:26px}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 body.large-text{font-size:118%} body.large-text input,body.large-text select,body.large-text textarea{font-size:1.05rem}
 body.xlarge-text{font-size:135%} body.xlarge-text input,body.xlarge-text select,body.xlarge-text textarea{font-size:1.12rem}
+.bookstage{background:radial-gradient(ellipse at center,#3a3428 0%,#211d16 70%);border-radius:16px;padding:22px 12px 14px}
+.bookpage{background:linear-gradient(100deg,#fffdf7 0%,#fbf5e6 48%,#fffdf7 52%,#f7efdb 100%);border-radius:4px 10px 10px 4px;box-shadow:0 18px 50px rgba(0,0,0,.55), inset 18px 0 24px -18px rgba(90,70,20,.45);aspect-ratio:2/3;max-width:560px;margin:0 auto;padding:34px 34px 44px;position:relative;overflow:hidden}
+.bookpage.flip{animation:pageflip .45s ease-in-out}
+@keyframes pageflip{0%{transform:perspective(900px) rotateY(-7deg);opacity:.55}100%{transform:perspective(900px) rotateY(0);opacity:1}}
+.bookpage h2{font-size:1.25rem;color:#14532d;text-align:center;margin-bottom:12px}
+.bookpage p{margin:0 0 11px;font-size:.98rem;line-height:1.65}
+.bookpage .pagenum{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:.8rem;color:#8a7f63}
+.bookpage .illus{width:100%;border:1.5px solid #b8a888;border-radius:8px;margin-bottom:14px}
+.bookpage .cap{font-style:italic;text-align:center;color:#6f6a5e;font-size:.85rem;margin:-6px 0 14px}
+.bookcoverpage{background:linear-gradient(160deg,#14532d,#0b3b2e 55%,#0f172a);color:#fff;text-align:center;display:flex;flex-direction:column;justify-content:center}
+.bookcoverpage .ct{font-size:2rem;font-weight:bold;line-height:1.2}
+.bookcoverpage .cs{color:#fde68a;font-style:italic;margin-top:14px}
+.bookctrl{display:flex;gap:10px;justify-content:center;align-items:center;margin:14px 0 4px;flex-wrap:wrap}
+.bookctrl .pinfo{color:#f3ead2;font-family:-apple-system,sans-serif;font-size:.9rem}
 @media (max-width:680px){
   body{padding:12px 8px 60px}
   .tabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px}
@@ -95,7 +109,7 @@ body.xlarge-text{font-size:135%} body.xlarge-text input,body.xlarge-text select,
 <button class="btn small ghost" data-action="a11y-size" data-size="large">A+ Larger text</button>
 <button class="btn small ghost" data-action="a11y-size" data-size="xlarge">A++ Largest</button></div>
 <nav class="tabs" id="tabs" role="tablist" aria-label="Book studio sections"></nav>
-<main id="app-root"><div id="banner-slot" aria-live="polite" aria-atomic="true"></div><section id="tab-concept" class="mode"></section><section id="tab-write" class="mode"></section><section id="tab-quality" class="mode"></section><section id="tab-publish" class="mode"></section><section id="tab-models" class="mode"></section><section id="tab-library" class="mode"></section><section id="tab-copy" class="mode"></section><section id="tab-cover" class="mode"></section><section id="tab-keywords" class="mode"></section><section id="tab-help" class="mode"></section><section id="tab-legal" class="mode"></section></main>
+<main id="app-root"><div id="banner-slot" aria-live="polite" aria-atomic="true"></div><section id="tab-concept" class="mode"></section><section id="tab-write" class="mode"></section><section id="tab-quality" class="mode"></section><section id="tab-publish" class="mode"></section><section id="tab-models" class="mode"></section><section id="tab-library" class="mode"></section><section id="tab-copy" class="mode"></section><section id="tab-cover" class="mode"></section><section id="tab-keywords" class="mode"></section><section id="tab-preview" class="mode"></section><section id="tab-help" class="mode"></section><section id="tab-legal" class="mode"></section></main>
 <footer><p>Education/tool only — always re-check the live rules at <b>kdp.amazon.com/help</b> before publishing. Rules change; the checker is a pre-flight, not a guarantee of approval.</p>
 <p style="margin-top:8px"><b>Affiliate disclosure:</b> This page contains affiliate links, including the <a href="https://olspacademy.com/c/promoting-megalink" target="_blank" rel="sponsored noopener">OLSP MegaLink</a>. If you buy through them we may earn a commission at no extra cost to you. Amazon links, where used, carry tag <b>deantips20-20</b>. Read our <button class="btn small ghost" data-action="goto-legal">Terms, Privacy & Affiliate Disclosure</button></p></footer>
 </div>
@@ -255,9 +269,18 @@ function researchPrompt(p){
   +'Return STRICT JSON only: {"rivals":[{"title":"","angle":"","weakness":""}],"gaps":["specific underserved need a rival misses"],"keywords":["7 buyer-search phrases, distinct, no stuffing"],"categories":["specific KDP category ideas"],"hook":[...],"angle":"the single sharpest positioning angle","risks":["compliance/market risks"]}\nRules: keywords must be phrases buyers actually type, each used at most once across all 7. Do not fabricate sales figures — say what to check in KDP instead.';
 }
 function manuscriptMarkdown(p){
+  p=p||{};const fm=p.frontMatter||{};const bm=p.backMatter||{};
   let out='# '+(p.title||'Untitled')+'\n';if(p.subtitle)out+='## '+p.subtitle+'\n';
   out+='\n> Audience: '+(p.audience||'—')+' · Promise: '+(p.promise||'—')+'\n';
+  if(String(fm.copyright||'').trim())out+='\n\n---\n\n## Copyright Page\n\n'+fm.copyright;
+  if(String(fm.dedication||'').trim())out+='\n\n---\n\n## Dedication\n\n'+fm.dedication;
+  out+='\n\n---\n\n## Contents\n';
+  try{const pg=paginateProject(p);(p.chapters||[]).forEach((c,i)=>{out+='\n'+(i+1)+'. '+c.title+' — p. '+(pg.chapters[i]?pg.chapters[i].startPage:'?');});out+='\n\n(Page numbers are estimates from the layout model in KDP Book Studio — finalise them at layout/proof stage.)';}catch(e){(p.chapters||[]).forEach((c,i)=>{out+='\n'+(i+1)+'. '+c.title;});}
+  if(String(fm.contentsNote||'').trim())out+='\n\n'+fm.contentsNote;
   (p.chapters||[]).forEach((c,i)=>{out+='\n\n---\n\n## '+(i+1)+'. '+c.title+'\n\n'+(c.text||'_Not written yet._');});
+  if(String(bm.aboutAuthor||'').trim())out+='\n\n---\n\n## About the Author\n\n'+bm.aboutAuthor;
+  if(String(bm.workbookTeaser||'').trim())out+='\n\n---\n\n## Continue the Journey\n\n'+bm.workbookTeaser;
+  if(String(bm.reviewAsk||'').trim())out+='\n\n---\n\n## A Small Request\n\n'+bm.reviewAsk;
   return out;
 }
 function metadataPack(p){
@@ -714,6 +737,110 @@ async function loadFromServer(fetchImpl){
   return Array.isArray(data.projects)?data.projects:null;
 }
 
+
+/* Rebuild paragraph structure if whitespace was ever collapsed (one-line chapter bug). */
+function reflowText(text){
+  const raw=String(text||'');
+  const nonEmpty=raw.split(/\n/).filter(l=>l.trim());
+  if(nonEmpty.length>=5||raw.trim().length<300)return raw;
+  let title='';
+  let body=raw.trim();
+  const m=body.match(/^#{1,3}\s*(Chapter\s*\d+\s*:\s*)?([^\n]{3,80}?)(?=\s+[A-Z0-9"“])\s+(?=[A-Z0-9"“])/);
+  const protect={'a.m.':'aXXmXX','p.m.':'pXXmXX','e.g.':'eXXgXX','i.e.':'iXXeXX','Mr.':'MrXX','Dr.':'DrXX','Mrs.':'MrsXX','vs.':'vsXX'};
+  const restore={'aXXmXX':'a.m.','pXXmXX':'p.m.','eXXgXX':'e.g.','iXXeXX':'i.e.','MrXX':'Mr.','DrXX':'Dr.','MrsXX':'Mrs.','vsXX':'vs.'};
+  let work=body;
+  Object.keys(protect).forEach(k=>{work=work.split(k).join(protect[k]);});
+  if(m){title=m[2].trim();work=work.slice(m[0].length).trim();}
+  const sents=work.match(/[^.!?]+[.!?]+["”’)]?\s*/g)||[work];
+  const paras=[];
+  for(let i=0;i<sents.length;i+=5)paras.push(sents.slice(i,i+5).join(' ').trim());
+  let restored=paras.join('\n\n');
+  Object.keys(restore).forEach(k=>{restored=restored.split(k).join(restore[k]);});
+  restored=restored.replace(/\s+/g,' ');
+  // re-insert blank lines (the join above used \n\n via paras, but spaces collapsed inside paras only)
+  return (title?('# '+title+'\n\n'):'')+paras.join('\n\n').split(/\s*\n\s*/).map(s=>{let r=s;Object.keys(restore).forEach(k=>{r=r.split(k).join(restore[k]);});return r.trim();}).filter(Boolean).join('\n\n');
+}
+const CHAPTER_ILLUSTRATIONS=[
+ {file:'illustrations/ch01-alarm-clock.png',caption:'The 6:30 alarm — snoozed twice, scrolling before you have even sat up.',alt:'A bedside alarm clock showing the stressful first minutes of the morning'},
+ {file:'illustrations/ch02-moon-path.png',caption:'The damage happened twelve hours earlier: sleep debt, light and friction rig the morning before it starts.',alt:'A moon over a winding path representing the hidden causes of a bad morning'},
+ {file:'illustrations/ch03-ten-minutes.png',caption:'The 10-minute calm start: light, water and movement, an intention, then go.',alt:'Four simple icons in a row representing the 10-minute morning routine steps'},
+ {file:'illustrations/ch04-night-before.png',caption:'Win the morning at 10 p.m.: lay out shoes, clothes and coffee the night before.',alt:'A bedside lamp, checklist and laid-out shoes for the evening before'},
+ {file:'illustrations/ch05-light-first.png',caption:'Daylight first: two minutes of real light tells your body the day has begun.',alt:'Sunlight streaming through a window into a room'},
+ {file:'illustrations/ch06-move-early.png',caption:'Move a little, early: gentle movement beats a perfect workout you never start.',alt:'A simple figure stretching in morning light'},
+ {file:'illustrations/ch07-breakfast.png',caption:'Fuel without the crash: protein, slow carbohydrate and fruit hold you till lunch.',alt:'A simple breakfast plate with an egg, toast and fruit'},
+ {file:'illustrations/ch08-phone-rule.png',caption:'The phone charges in the kitchen. The first 20 minutes belong to you, not the feed.',alt:'A phone with a diagonal line through it, representing the no-phone rule'},
+ {file:'illustrations/ch09-five-minute-plan.png',caption:'Five minutes, three lines, one circled win for the day.',alt:'A planner page with three lines and one item circled'},
+ {file:'illustrations/ch10-chain.png',caption:'Habit stacking: each calm step hooked to the one before it, a chain you can feel.',alt:'Interlocking chain links representing habit stacking'},
+ {file:'illustrations/ch11-rescue.png',caption:'The 3-minute rescue: when the morning is already wrong, shrink the routine — never skip it to zero.',alt:'A lifebuoy ring representing the 3-minute morning rescue'},
+ {file:'illustrations/ch12-steps.png',caption:'Weeks 2 to 4: add one upgrade a week, climbing toward your own 15 and 25-minute versions.',alt:'Steps rising to a flag representing weekly progression'},
+ {file:'illustrations/ch13-calendar.png',caption:'Your 30-day action plan: one tickable day at a time.',alt:'A calendar grid of thirty days with ticks'},
+ {file:'illustrations/ch14-restart.png',caption:'When it slips, restart small: a rescued day counts, a restarted routine grows.',alt:'A small green sprout growing from soil representing restarting a habit'}];
+function insertIllustration(chapter,index){
+  const ill=CHAPTER_ILLUSTRATIONS[index];if(!ill||!chapter)return chapter;
+  const text=String(chapter.text||'');
+  if(text.indexOf(ill.file)>-1)return chapter;
+  const insertion='![Illustration: '+ill.caption+']('+ill.file+')\n\n*'+ill.caption+'*\n\n';
+  const paras=text.split(/\n\s*\n/);
+  if(paras.length>=2){paras.splice(1,0,insertion.trim());chapter.text=paras.join('\n\n');}
+  else chapter.text=(text.trim()+'\n\n'+insertion.trim());
+  return chapter;
+}
+
+
+/* ================= PAGINATION ESTIMATE + ILLUSTRATION STUDIO ================= */
+function paginateProject(p){
+  p=p||{};const spec=interiorSpec(p);
+  const fs=+p.fontSize||11, ls=+p.lineSpacing||1.3;
+  const liveW=spec.liveAreaInches.width||5, liveH=spec.liveAreaInches.height||8.5;
+  const charW=(fs*0.52)/72; /* avg Georgia char width in inches */
+  const charsPerLine=Math.max(20,Math.floor(liveW/charW));
+  const wordsPerLine=Math.max(6,Math.round(charsPerLine/6));
+  const linesPerPage=Math.max(15,Math.floor(liveH/((fs*ls)/72)));
+  const wordsPerPage=wordsPerLine*linesPerPage;
+  let page=5; /* cover not counted; copyright p2, dedication p3, contents p4 -> chapter 1 starts p5 (absolute estimate) */
+  const chapters=(p.chapters||[]).map((c,i)=>{
+    const w=wordCount(c.text);const pages=Math.max(1,Math.ceil(w/wordsPerPage));const start=page;page+=pages;
+    return {index:i,title:c.title,startPage:start,pages:pages,words:w};
+  });
+  const backPages=3;
+  return {wordsPerPage:wordsPerPage,wordsPerLine:wordsPerLine,linesPerPage:linesPerPage,charsPerLine:charsPerLine,frontMatterPages:3,chapters:chapters,backMatterStart:page,totalPages:page+backPages-1,note:'Estimate from trim/margins/font model. Real pagination is fixed only at layout (Word/InDesign) — update contents page numbers and cover spine from the proof.'};
+}
+function bookPages(p){
+  /* Build the book-viewer page list: cover, copyright, contents, chapter pages (chunked by estimate), back matter */
+  const pag=paginateProject(p);const wpp=pag.wordsPerPage;
+  const pages=[];
+  pages.push({kind:'cover'});
+  pages.push({kind:'copyright',absPage:2});
+  pages.push({kind:'contents',absPage:3,pag:pag});
+  pages.push({kind:'dedication',absPage:4});
+  (p.chapters||[]).forEach((c,i)=>{
+    const paras=String(c.text||'').split(/\n\s*\n/).filter(x=>x.trim());
+    let cur=[],curW=0;
+    const flush=()=>{if(cur.length)pages.push({kind:'chapter',chapter:i,paras:cur.slice(),absPage:null});cur=[];curW=0;};
+    paras.forEach(para=>{
+      const w=wordCount(para);
+      if(cur.length&&curW+w>wpp)flush();
+      cur.push(para);curW+=w;
+    });
+    flush();
+    if(!pages.some(pg=>pg.kind==='chapter'&&pg.chapter===i))pages.push({kind:'chapter',chapter:i,paras:[''],absPage:null});
+  });
+  pages.push({kind:'about',absPage:pag.backMatterStart});
+  pages.push({kind:'teaser',absPage:pag.backMatterStart+1});
+  pages.push({kind:'review',absPage:pag.backMatterStart+2});
+  /* assign absolute page numbers to chapter pages from the pagination model */
+  let abs=5;
+  pages.forEach(pg=>{
+    if(pg.kind==='chapter'){const chPag=pag.chapters[pg.chapter];pg.absPage=abs;abs++;}
+  });
+  return {pages:pages,pag:pag};
+}
+const ILLUSTRATION_STYLE='Warm flat editorial book illustration, deep teal-green and amber-gold palette on soft cream background, gentle morning light, calm hopeful mood, clean minimal shapes, consistent style across the whole book. No text, no words, no letters, no watermark, no logos. Landscape 3:2, print-ready, high resolution (300 DPI at final size, minimum 1800px wide).';
+function illustrationPrompt(p,chapter,index){
+  const ill=CHAPTER_ILLUSTRATIONS[index]||{};
+  return 'Chapter '+(index+1)+' spot illustration for "'+(chapter.title||'')+'" in the book "'+(p.title||'')+'".\nScene: '+(ill.alt||chapter.title||'')+'. Context: '+(ill.caption||'')+' Style: '+ILLUSTRATION_STYLE+'\nHints: leave breathing room around the subject, one clear focal point that supports the chapter idea at a glance. If generated with AI, disclose AI-generated imagery in KDP as required. Upload the chosen file with the Illustration Studio in this app to replace the placeholder art.';
+}
+
 /* ---------- storage ---------- */
 const storage={
  KEY:{settings:'kdpbook.settings',projects:'kdpbook.projects'},
@@ -726,7 +853,7 @@ const storage={
  upsert(p){p.updatedAt=Date.now();const list=this.projects();const i=list.findIndex(x=>x.id===p.id);if(i>-1)list[i]=p;else list.unshift(p);this.saveProjects(list);return p;},
  remove(id){this.saveProjects(this.projects().filter(x=>x.id!==id));}
 };
-function newProject(){return {id:'p_'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),title:'',subtitle:'',author:'',series:'',audience:'',promise:'',niche:'',bookType:'nonfiction',description:'',keywords:[],categories:[],chapters:generateOutline('nonfiction',''),lessons:[],continuityBible:'Voice: warm, direct, practical. Assume beginners. Define every jargon term on first use. No hype, no unverified stats.',aiDisclosure:false,disclaimerAck:false,copyrightPage:false,coverDone:false,proofDone:false,nicheProfileId:'',winningKeywords:[],keywordSeedText:'',cover:{genre:'nonfiction',palette:'',tagline:'',usesAIImage:true},trimSize:'6x9',paper:'white',pageCount:0,fontName:'Georgia',fontSize:11,lineSpacing:1.3,fontEmbedded:false,imagesDPI:300,createdAt:new Date().toISOString(),updatedAt:Date.now()};}
+function newProject(){return {id:'p_'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),title:'',subtitle:'',author:'',series:'',audience:'',promise:'',niche:'',bookType:'nonfiction',description:'',keywords:[],categories:[],chapters:generateOutline('nonfiction',''),lessons:[],continuityBible:'Voice: warm, direct, practical. Assume beginners. Define every jargon term on first use. No hype, no unverified stats.',aiDisclosure:false,disclaimerAck:false,copyrightPage:false,coverDone:false,proofDone:false,nicheProfileId:'',winningKeywords:[],keywordSeedText:'',frontMatter:{copyright:'',dedication:'',contentsNote:''},backMatter:{aboutAuthor:'',workbookTeaser:'',reviewAsk:''},cover:{genre:'nonfiction',palette:'',tagline:'',usesAIImage:true},trimSize:'6x9',paper:'white',pageCount:0,fontName:'Georgia',fontSize:11,lineSpacing:1.3,fontEmbedded:false,imagesDPI:300,createdAt:new Date().toISOString(),updatedAt:Date.now()};}
 function validateImport(data,currentSettings){
   if(!Array.isArray(data))throw new Error('Import file must contain an array of projects.');
   const clean=data.filter(x=>x&&typeof x==='object'&&typeof x.title==='string').map(x=>Object.assign(newProject(),x,{chapters:Array.isArray(x.chapters)?x.chapters.filter(c=>c&&typeof c.title==='string'):[]}));
@@ -735,10 +862,10 @@ function validateImport(data,currentSettings){
 }
 function projectCard(p){const k=kdpCheck(p);return '<article class="card"><h3>'+esc(p.title||'Untitled')+'</h3><p class="small">'+esc(p.niche||'no niche set')+' · '+((p.chapters||[]).length)+' chapters · '+k.stats.words+' words · readiness '+k.readiness+'/100</p><p class="hint">'+esc(k.verdict)+'</p><div class="btns"><button class="btn small" data-action="open" data-id="'+p.id+'">Open in Studio</button><button class="btn small ghost" data-action="del-project" data-id="'+p.id+'">Delete</button></div></article>';}
 function issueCard(i){return '<div class="issue '+i.level+'">'+(i.level==='pass'?'✅':i.level==='blocker'?'⛔':'⚠')+' '+esc(i.msg)+'</div>';}
-const FPS={version:'1.0.0',esc,wordsOf,wordCount,sentencesOf,syllables,analyzeText,scoreNiche,scoreHook,kdpCheck,generateHooks,generateOutline,PROVIDERS,ROLE_PRESETS,DEFAULT_SETTINGS,resolveModel,callAI,parseLooseJson,chapterPrompt,researchPrompt,manuscriptMarkdown,metadataPack,storage,newProject,validateImport,projectCard,issueCard,HEALTH_WORDS,FINANCE_WORDS,TRIM_SIZES,trimById,gutterForPages,spineWidthInches,coverDimensions,interiorSpec,checkInterior,WORKFLOW_STEPS,workflowProgress,buildDescription,buildBenefitBullets,buildSubtitleVariants,buildAdHeadlines,launchEmailTemplate,compliantReviewRequest,HELP_TIPS,AFFILIATE,NICHE_PROFILES,nicheProfileFor,lengthAdvice,analyzeEnjoyment,COVER_GENRES,coverLayout,hexLuminance,contrastRatio,coverCheck,coverImagePrompt,MODEL_GUIDE,recommendModel,KEYWORD_SEEDS,KEYWORD_MODIFIERS,KEYWORD_BANNED,cleanPhrase,coreTerms,scoreKeywordPhrase,expandKeywords,selectWinningKeywords,keywordBlock,SLOP_TELLS,analyzeHuman,antiSlopBlock,humanizePrompt,mergeProjects,syncToServer,loadFromServer};
+const FPS={version:'1.0.0',esc,wordsOf,wordCount,sentencesOf,syllables,analyzeText,scoreNiche,scoreHook,kdpCheck,generateHooks,generateOutline,PROVIDERS,ROLE_PRESETS,DEFAULT_SETTINGS,resolveModel,callAI,parseLooseJson,chapterPrompt,researchPrompt,manuscriptMarkdown,metadataPack,storage,newProject,validateImport,projectCard,issueCard,HEALTH_WORDS,FINANCE_WORDS,TRIM_SIZES,trimById,gutterForPages,spineWidthInches,coverDimensions,interiorSpec,checkInterior,WORKFLOW_STEPS,workflowProgress,buildDescription,buildBenefitBullets,buildSubtitleVariants,buildAdHeadlines,launchEmailTemplate,compliantReviewRequest,HELP_TIPS,AFFILIATE,NICHE_PROFILES,nicheProfileFor,lengthAdvice,analyzeEnjoyment,COVER_GENRES,coverLayout,hexLuminance,contrastRatio,coverCheck,coverImagePrompt,MODEL_GUIDE,recommendModel,KEYWORD_SEEDS,KEYWORD_MODIFIERS,KEYWORD_BANNED,cleanPhrase,coreTerms,scoreKeywordPhrase,expandKeywords,selectWinningKeywords,keywordBlock,SLOP_TELLS,analyzeHuman,antiSlopBlock,humanizePrompt,mergeProjects,syncToServer,loadFromServer,reflowText,CHAPTER_ILLUSTRATIONS,insertIllustration,paginateProject,bookPages,ILLUSTRATION_STYLE,illustrationPrompt};
 if(typeof window!=='undefined')window.FPS=FPS;
 /* ================= UI ================= */
-const TABS=[['concept','🎯 Concept & Hook'],['write','✍️ Outline & Write'],['cover','🎨 Cover Studio'],['keywords','🔑 Winning Keywords'],['copy','✒️ Copy Lab'],['quality','🔎 Quality & Specs'],['publish','🚀 Publish Pack'],['models','🤖 Models & Lessons'],['help','💡 Help & Tips'],['legal','⚖️ Legal'],['library','📚 Library']];
+const TABS=[['concept','🎯 Concept & Hook'],['write','✍️ Outline & Write'],['preview','📖 Book Preview'],['cover','🎨 Cover Studio'],['keywords','🔑 Winning Keywords'],['copy','✒️ Copy Lab'],['quality','🔎 Quality & Specs'],['publish','🚀 Publish Pack'],['models','🤖 Models & Lessons'],['help','💡 Help & Tips'],['legal','⚖️ Legal'],['library','📚 Library']];
 let ui={tab:'concept',project:null};
 function banner(kind,text){const s=document.getElementById('banner-slot');if(s)s.innerHTML='<div class="banner '+kind+'">'+esc(text)+'</div>';}
 function ensureProject(){if(!ui.project){const list=storage.projects();ui.project=list[0]?JSON.parse(JSON.stringify(list[0])):newProject();}return ui.project;}
@@ -760,6 +887,11 @@ function readProjectForm(){
   if(sel('f-fontName')!==undefined)p.fontName=sel('f-fontName');
   p.pageCount=num('f-pageCount')||p.pageCount||0; p.fontSize=num('f-fontSize')||p.fontSize||11; p.lineSpacing=num('f-lineSpacing')||p.lineSpacing||1.3; p.imagesDPI=num('f-imagesDPI')||p.imagesDPI||300;
   const fe=document.getElementById('f-fontEmbedded'); if(fe)p.fontEmbedded=fe.checked;
+  p.frontMatter=p.frontMatter||{copyright:'',dedication:'',contentsNote:''}; p.backMatter=p.backMatter||{aboutAuthor:'',workbookTeaser:'',reviewAsk:''};
+  const fmSet=(id,key)=>{const el=document.getElementById(id);if(el)p.frontMatter[key]=el.value;};
+  const bmSet=(id,key)=>{const el=document.getElementById(id);if(el)p.backMatter[key]=el.value;};
+  fmSet('fm-copyright','copyright'); fmSet('fm-dedication','dedication'); fmSet('fm-contentsNote','contentsNote');
+  bmSet('bm-about','aboutAuthor'); bmSet('bm-teaser','workbookTeaser'); bmSet('bm-review','reviewAsk');
   p._scores={demand:num('s-demand'),competition:num('s-competition'),monetize:num('s-monetize'),evergreen:num('s-evergreen'),passion:num('s-passion'),difficulty:num('s-difficulty')};
   return p;
 }
@@ -822,6 +954,13 @@ function renderPublish(){
   +chk('f-copyrightPage','Copyright page done (©, author, ISBN if any, AI statement, disclaimer if needed)',p.copyrightPage)
   +chk('f-coverDone','Cover finished to spec (300 DPI, correct spine, no misleading art/marks)',p.coverDone)
   +chk('f-proofDone','Physical proof ordered, checked and approved',p.proofDone)+tip('publish')
+  +'</div><div class="card"><h2>📄 Front & back matter</h2><p class="hint">These pages export into your manuscript (.md) in order: copyright page, dedication, contents (auto-listed from your chapters — add page numbers after layout), then chapters, about-the-author, companion teaser and review request. KDP expects a copyright page; the review ask must stay honest and unincentivised.</p>'
+  +'<label for="fm-copyright">Copyright page text</label><textarea id="fm-copyright" class="tall">'+esc((p.frontMatter||{}).copyright||'')+'</textarea>'
+  +'<label for="fm-dedication">Dedication (optional)</label><textarea id="fm-dedication">'+esc((p.frontMatter||{}).dedication||'')+'</textarea>'
+  +'<label for="fm-contentsNote">Contents note (optional — e.g. "Page numbers refer to the print edition")</label><textarea id="fm-contentsNote">'+esc((p.frontMatter||{}).contentsNote||'')+'</textarea>'
+  +'<label for="bm-about">About the Author</label><textarea id="bm-about" class="tall">'+esc((p.backMatter||{}).aboutAuthor||'')+'</textarea>'
+  +'<label for="bm-teaser">Companion / workbook teaser</label><textarea id="bm-teaser" class="tall">'+esc((p.backMatter||{}).workbookTeaser||'')+'</textarea>'
+  +'<label for="bm-review">Review request (compliant wording)</label><textarea id="bm-review">'+esc((p.backMatter||{}).reviewAsk||'')+'</textarea></div>'
   +'<div class="btns"><button class="btn alt" data-action="export-md">⬇ Manuscript (.md)</button><button class="btn alt" data-action="export-meta">⬇ Metadata pack (.txt)</button><button class="btn alt" data-action="export-spec">⬇ Interior/cover spec (.txt)</button><button class="btn ghost" data-action="export-json">⬇ Backup project (.json)</button><label class="btn ghost" style="display:inline-block">⬆ Import backup<input type="file" id="import-file" accept=".json" style="display:none"></label></div>'
   +'<h3>Metadata pack preview</h3><pre>'+esc(metadataPack(p))+'</pre></div>';
 }
@@ -957,6 +1096,60 @@ function renderKeywords(){
   +'<div class="card"><h2>Current winning 7 in this book</h2>'+((p.winningKeywords||[]).length?p.winningKeywords.map((k,i)=>'<span class="chip">'+(i+1)+'. '+esc(k)+'</span>').join(''):'<p class="hint">None applied yet -- generate and apply above. They will also be written into KDP metadata in Publish Pack.</p>')+'</div>';
 }
 
+
+let uiBook={page:0,illusData:{}};
+function renderBookPreview(){
+  const p=ensureProject();const el=document.getElementById('tab-preview');if(!el)return;
+  const built=bookPages(p);const pages=built.pages;const pag=built.pag;
+  if(uiBook.page>=pages.length)uiBook.page=pages.length-1; if(uiBook.page<0)uiBook.page=0;
+  const pg=pages[uiBook.page];
+  let inner='';
+  if(pg.kind==='cover'){
+    inner='<div class="bookpage bookcoverpage flip"><div class="ct">'+esc((p.title||'Your Title').toUpperCase())+'</div><div class="cs">'+esc(p.subtitle||'')+'</div><div style="margin-top:26px;font-style:italic">'+esc((p.cover||{}).tagline||'')+'</div><div style="margin-top:40px;letter-spacing:.15em">'+esc((p.author||'AUTHOR').toUpperCase())+'</div><div class="pagenum" style="color:#cfe3d5">Cover</div></div>';
+  } else if(pg.kind==='copyright'){
+    inner='<div class="bookpage flip"><h2>Copyright Page</h2>'+esc(((p.frontMatter||{}).copyright||'(add copyright text in Publish Pack)')).split('\n').filter(Boolean).map(l=>'<p>'+esc(l)+'</p>').join('')+'<div class="pagenum">'+pg.absPage+'</div></div>';
+  } else if(pg.kind==='contents'){
+    inner='<div class="bookpage flip"><h2>Contents</h2>'+pag.chapters.map((c,i)=>'<p style="display:flex;justify-content:space-between"><span>'+(i+1)+'. '+esc(c.title)+'</span><span>p. '+c.startPage+'</span></p>').join('')+'<p class="cap" style="margin-top:16px">Estimated pagination for '+esc(pag.wordsPerPage)+' words/page at your trim/font settings. Final numbers fixed at layout.</p><div class="pagenum">'+pg.absPage+'</div></div>';
+  } else if(pg.kind==='dedication'){
+    inner='<div class="bookpage flip"><p style="margin-top:35%;text-align:center;font-style:italic">'+esc(((p.frontMatter||{}).dedication||'')).replace(/\n/g,'<br>')+'</p><div class="pagenum">'+pg.absPage+'</div></div>';
+  } else if(pg.kind==='chapter'){
+    const c=p.chapters[pg.chapter];const firstOfChapter=!pages.slice(0,uiBook.page).some(x=>x.kind==='chapter'&&x.chapter===pg.chapter);
+    const ill=CHAPTER_ILLUSTRATIONS[pg.chapter]||{};
+    const uploaded=uiBook.illusData[pg.chapter];
+    const src=uploaded||(ill.file||'');
+    let h='';
+    if(firstOfChapter){
+      h+='<h2>'+esc(c.title)+'</h2>';
+      if(src)h+='<img class="illus" src="'+esc(src)+'" alt="'+esc(ill.alt||'')+'"><div class="cap">'+esc(ill.caption||'')+'</div>';
+    }
+    h+=pg.paras.map(para=>{
+      const s=para.trim();if(!s)return '';
+      if(s.indexOf('![')===0)return '';
+      if(s.indexOf('#')===0)return '';
+      const clean=s.replace(/\*\*(.+?)\*\*/g,'$1').replace(/\*(.+?)\*/g,'$1');
+      return '<p>'+esc(clean)+'</p>';
+    }).join('');
+    inner='<div class="bookpage flip">'+h+'<div class="pagenum">'+(pg.absPage||'')+'</div></div>';
+  } else {
+    const map={about:['About the Author',((p.backMatter||{}).aboutAuthor||'')],teaser:['Continue the Journey',((p.backMatter||{}).workbookTeaser||'')],review:['A Small Request',((p.backMatter||{}).reviewAsk||'')]};
+    const m=map[pg.kind]||['',''];
+    inner='<div class="bookpage flip"><h2>'+esc(m[0])+'</h2>'+esc(m[1]).split('\n').filter(Boolean).map(l=>'<p>'+esc(l)+'</p>').join('')+'<div class="pagenum">'+(pg.absPage||'')+'</div></div>';
+  }
+  const illusRows=(p.chapters||[]).map((c,i)=>{
+    const ill=CHAPTER_ILLUSTRATIONS[i]||{};const src=uiBook.illusData[i]||ill.file||'';
+    return '<div class="kbox" style="margin-bottom:10px"><div class="row" style="align-items:start"><div>'+(src?'<img src="'+esc(src)+'" alt="'+esc(ill.alt||'')+'" style="width:100%;border-radius:8px;border:1px solid #b8a888">':'')+'</div><div><b>Ch '+(i+1)+': '+esc(c.title)+'</b><p class="small">'+esc(ill.caption||'')+'</p><p class="small">Current: <code>'+esc(ill.file||'none')+(uiBook.illusData[i]?' (your upload, this session)':'')+'</code></p><div class="btns"><button class="btn small" data-action="illus-prompt" data-i="'+i+'">Copy AI illustration prompt</button><label class="btn small ghost" style="display:inline-block">⬆ Upload replacement art<input type="file" class="illus-upload" data-i="'+i+'" accept="image/png,image/jpeg,image/webp" style="display:none"></label></div><div id="illus-out-'+i+'"></div></div></div></div>';
+  }).join('');
+  el.innerHTML='<div class="card"><h2>📖 Book Preview — read it like a book</h2><p class="hint">Page numbers ARE shown here: estimated print pagination from your trim/font/margin model ('+pag.wordsPerPage+' words/page, '+pag.totalPages+' pages total estimated). They were deferred until now because real pagination only exists at layout — this preview is the estimate to lay out against. Final numbers come from your proof PDF. Use ← → arrow keys or the buttons to turn pages.</p>'
+  +'<div class="bookstage">'+inner
+  +'<div class="bookctrl"><button class="btn ghost" data-action="book-first" aria-label="First page">⏮ First</button><button class="btn" data-action="book-prev" aria-label="Previous page">← Prev</button><span class="pinfo" aria-live="polite">Page '+(uiBook.page+1)+' of '+pages.length+(pg.absPage?' · print p. '+pg.absPage:'')+'</span><button class="btn" data-action="book-next" aria-label="Next page">Next →</button><button class="btn ghost" data-action="book-last" aria-label="Last page">Last ⏭</button></div>'
+  +'<label for="book-jump" class="sr-only">Jump to page</label><input type="range" id="book-jump" min="1" max="'+pages.length+'" value="'+(uiBook.page+1)+'" style="margin-top:8px" aria-label="Jump to page">'
+  +'</div>'
+  +'<h3 style="margin-top:18px">Estimate breakdown</h3><p class="hint">'+esc(pag.note)+'</p><table><tr><th>Chapter</th><th>Words</th><th>Pages</th><th>Starts p.</th></tr>'+pag.chapters.map(c=>'<tr><td>'+(c.index+1)+'. '+esc(c.title)+'</td><td>'+c.words+'</td><td>'+c.pages+'</td><td>'+c.startPage+'</td></tr>').join('')+'</table></div>'
+  +'<div class="card"><h2>🎨 Illustration Studio</h2><p class="hint">The art in this book started as simple placeholder spot drawings. For a far more professional finish, generate each chapter illustration with AI (consistent style prompt below — paste into Artistly, ChatGPT Images, Ideogram, Nano Banana…) or use royalty-free stock (Unsplash/Pexels/Wikimedia — check licence), then upload it here to replace the placeholder. AI-generated images must be disclosed in KDP. Keep images 300 DPI at final size (about 1800px+ wide for a half-page spot), landscape 3:2 works best in this layout.</p>'+illusRows+'</div>';
+  const jump=document.getElementById('book-jump');
+  if(jump)jump.addEventListener('change',e=>{uiBook.page=Math.max(0,Math.min(pages.length-1,+e.target.value-1));renderBookPreview();});
+}
+
 function renderCopy(){
   const p=ensureProject();const el=document.getElementById('tab-copy');if(!el)return;
   const toneSel='<label for="c-tone">Description formula</label><select id="c-tone"><option value="pain-agitate-solve">Pain → Agitate → Solve (proven for nonfiction)</option><option value="aida">AIDA (Attention, Interest, Desire, Action)</option><option value="story">Story-led</option></select>';
@@ -994,7 +1187,7 @@ function renderLegal(){
   +'<h3>Intellectual property</h3><p class="hint">You own what you write here. Amazon, KDP and OLSP names/marks belong to their owners; mention here is nominative/descriptive only. Do not publish infringing, misleading or automatically mass-generated duplicate content — KDP may terminate accounts for such behaviour.</p>'
   +'<div class="aff">Ready to learn KDP with guided training? <a href="'+AFFILIATE.olsp+'" target="_blank" rel="sponsored noopener">OLSP MegaLink (affiliate link)</a> — includes the webinar/training currently promoting KDP publishing.</div></div>';
 }
-function renderAll(){renderTabs();renderConcept();renderWrite();renderCopy();renderCoverStudio();renderKeywords();renderQuality();renderPublish();renderModels();renderHelp();renderLegal();renderLibrary();}
+function renderAll(){renderTabs();renderConcept();renderWrite();renderCopy();renderCoverStudio();renderKeywords();renderBookPreview();renderQuality();renderPublish();renderModels();renderHelp();renderLegal();renderLibrary();}
 function syncChapter(i){const p=ensureProject();const c=p.chapters[i];if(!c)return;const t=id=>{const e=document.getElementById(id);return e?e.value:c.t||'';};c.title=t('ch-title-'+i);c.purpose=t('ch-purpose-'+i);c.hookIdea=t('ch-hook-'+i);const tx=document.getElementById('ch-text-'+i);if(tx)c.text=tx.value;return c;}
 async function withBusy(btn,fn){const old=btn?btn.textContent:'';if(btn){btn.disabled=true;btn.textContent='Working…';}try{await fn();}catch(e){banner('error',(e&&e.message)||String(e));}finally{if(btn){btn.disabled=false;btn.textContent=old;}}}
 function download(name,text,type){const blob=new Blob([text],{type:type||'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500);}
@@ -1031,6 +1224,11 @@ async function handleAction(btn){
     persist();return;}
   if(act==='apply-keywords'){const list=(btn.dataset.phrases||'').split(' | ').filter(Boolean);p.winningKeywords=list;p.keywords=list.slice(0,7);persist();banner('ok','Winning 7 applied everywhere: KDP keywords, sales description, and every chapter prompt now weave these phrases naturally (never stuffed).');renderAll();return;}
   if(act==='humanize-chapter'){const i=+btn.dataset.i;await withBusy(btn,async()=>{const c=syncChapter(i);if(!String(c.text||'').trim())throw new Error('Write or draft the chapter first, then humanise it.');const out=await callAI([{role:'user',content:humanizePrompt(p,c)}],storage.settings());c.text=out;const h=analyzeHuman(out);persist();renderWrite();banner(h.score>=55?'ok':'info','Humanised draft written. Human voice now '+h.score+'/100 -- edit in your own words before publishing; detection tools are unreliable, real readers are not.');});return;}
+  if(act==='book-prev'){uiBook.page=Math.max(0,uiBook.page-1);renderBookPreview();return;}
+  if(act==='book-next'){uiBook.page++;renderBookPreview();return;}
+  if(act==='book-first'){uiBook.page=0;renderBookPreview();return;}
+  if(act==='book-last'){uiBook.page=1e9;renderBookPreview();return;}
+  if(act==='illus-prompt'){const i=+btn.dataset.i;const pr=illustrationPrompt(p,p.chapters[i],i);const o=document.getElementById('illus-out-'+i);if(o)o.innerHTML='<pre>'+esc(pr)+'</pre>';if(navigator.clipboard)navigator.clipboard.writeText(pr).catch(()=>{});banner('ok','Illustration prompt copied. Paste into your image tool, generate, upload the result here.');return;}
   if(act==='gen-copy'){readProjectForm();const tone=(document.getElementById('c-tone')||{}).value||'pain-agitate-solve';const o=document.getElementById('copy-out');if(o)o.innerHTML='<h3>Sales description (edit into your voice)</h3><pre>'+esc(buildDescription(p,tone))+'</pre><h3>Benefit bullets for the description / A+ Content</h3>'+buildBenefitBullets(p).map(b=>'<div class="issue pass">✓ '+esc(b)+'</div>').join('')+'<h3>Subtitle variants — click to use</h3>'+buildSubtitleVariants(p).map(s2=>'<div class="issue pass">'+esc(s2)+' <button class="btn small ghost" data-action="use-sub" data-sub="'+esc(s2)+'">Use as subtitle</button></div>').join('')+'<h3>Amazon Ad headline ideas (no hype claims)</h3>'+buildAdHeadlines(p).map(h2=>'<span class="chip">'+esc(h2)+'</span>').join('');persist();return;}
   if(act==='use-sub'){p.subtitle=btn.dataset.sub;persist();banner('ok','Subtitle set — score it in Concept & Hook.');return;}
   if(act==='gen-launch'){readProjectForm();const o=document.getElementById('launch-out');if(o)o.innerHTML='<pre>'+esc(launchEmailTemplate(p))+'</pre>';return;}
@@ -1055,7 +1253,19 @@ function init(){
   }
   renderAll();
   document.addEventListener('click',e=>{const b=e.target.closest?e.target.closest('[data-action]'):null;if(b)handleAction(b);});
+  document.addEventListener('keydown',e=>{
+    if(ui.tab!=='preview')return;
+    if(/INPUT|TEXTAREA|SELECT/.test((e.target&&e.target.tagName)||''))return;
+    if(e.key==='ArrowRight'){uiBook.page++;renderBookPreview();}
+    if(e.key==='ArrowLeft'){uiBook.page=Math.max(0,uiBook.page-1);renderBookPreview();}
+  });
   document.addEventListener('change',e=>{
+    if(e.target&&e.target.classList&&e.target.classList.contains('illus-upload')){
+      const f=e.target.files&&e.target.files[0];if(!f)return;
+      const rd=new FileReader();
+      rd.onload=()=>{uiBook.illusData[+e.target.dataset.i]=String(rd.result);renderBookPreview();banner('ok','Illustration replaced for chapter '+(+e.target.dataset.i+1)+' (this session preview). Save a copy of the file into the illustrations folder for print.');};
+      rd.readAsDataURL(f);return;
+    }
     if(e.target&&e.target.id==='import-file'&&e.target.files&&e.target.files[0]){
       const file=e.target.files[0];const rd=new FileReader();
       rd.onload=()=>{try{const data=JSON.parse(String(rd.result));const clean=validateImport(data,storage.settings());const cur=storage.projects();cur.forEach(x=>{if(!clean.projects.some(y=>y.id===x.id))clean.projects.push(x);});storage.saveProjects(clean.projects);banner('ok','Imported '+clean.projects.length+' project(s). Your saved API key was preserved.');renderAll();}catch(err){banner('error','Import failed: '+(err.message||err));}};
